@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Usuarios')}"></head>
+
+<body style="background:var(--light);">
+    <div style="display:flex;">
+        <div th:replace="~{fragments/sidebar-admin :: sidebar}"></div>
+        <main style="flex:1;padding:2rem;min-width:0;">
+
+            <div style="margin-bottom:2rem;">
+                <div class="section-label">Gestión</div>
+                <h3 style="font-family:var(--font-display);
+                    color:var(--dark);margin:0;">
+                    Usuarios
+                </h3>
+            </div>
+
+            <div th:if="${exito}" class="alert-fly-success mb-4">
+                <i class="bi bi-check-circle-fill"></i>
+                <span th:text="${exito}"></span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(usuarios)}" style="text-align:center;padding:4rem;color:var(--gray);">
+                <i class="bi bi-people" style="font-size:3rem;color:rgba(56,102,65,.2);
+                  display:block;margin-bottom:1rem;"></i>
+                No hay usuarios registrados.
+            </div>
+
+            <div th:unless="${#lists.isEmpty(usuarios)}" class="table-fly">
+                <table style="width:100%;border-collapse:collapse;">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Usuario</th>
+                            <th>Teléfono</th>
+                            <th>Registro</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="u : ${usuarios}">
+                            <td style="padding:.85rem 1rem;
+                               color:var(--gray);font-size:.85rem;" th:text="${u.id}">
+                            </td>
+                            <td style="padding:.85rem 1rem;">
+                                <div style="display:flex;align-items:center;
+                                    gap:.7rem;">
+                                    <img th:if="${u.fotoPerfil}" th:src="@{${u.fotoPerfil}}" style="width:36px;height:36px;
+                                        border-radius:50%;
+                                        object-fit:cover;
+                                        border:2px solid var(--lime);
+                                        flex-shrink:0;">
+                                    <div th:unless="${u.fotoPerfil}" style="width:36px;height:36px;
+                                        border-radius:50%;
+                                        background:linear-gradient(135deg,
+                                            var(--sage),var(--hunter));
+                                        display:flex;align-items:center;
+                                        justify-content:center;
+                                        font-size:.9rem;color:var(--cream);
+                                        flex-shrink:0;">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight:600;font-size:.9rem;"
+                                            th:text="${u.nombre + ' ' + u.apellidos}">
+                                        </div>
+                                        <div style="font-size:.78rem;color:var(--gray);" th:text="${u.email}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="padding:.85rem 1rem;font-size:.85rem;
+                               color:var(--gray);" th:text="${u.telefono ?: '—'}">
+                            </td>
+                            <td style="padding:.85rem 1rem;font-size:.82rem;
+                               color:var(--gray);" th:text="${u.fechaRegistro != null}
+                            ? ${#temporals.format(u.fechaRegistro,
+                              'dd/MM/yyyy')} : '—'">
+                            </td>
+                            <!-- Selector rol inline -->
+                            <td style="padding:.85rem 1rem;">
+                                <form th:action="@{/admin/usuarios/{id}/rol
+                                         (id=${u.id})}" method="post">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                    <select name="rol" class="form-control-fly
+                                           form-select-fly" style="font-size:.82rem;
+                                           padding:.35rem .7rem;
+                                           min-width:100px;" onchange="this.form.submit()">
+                                        <option value="CLIENTE" th:selected="${u.rol.name()
+                                            == 'CLIENTE'}">
+                                            CLIENTE
+                                        </option>
+                                        <option value="PILOTO" th:selected="${u.rol.name()
+                                            == 'PILOTO'}">
+                                            PILOTO
+                                        </option>
+                                        <option value="ADMIN" th:selected="${u.rol.name()
+                                            == 'ADMIN'}">
+                                            ADMIN
+                                        </option>
+                                    </select>
+                                </form>
+                            </td>
+                            <!-- Selector estado inline -->
+                            <td style="padding:.85rem 1rem;">
+                                <form th:action="@{/admin/usuarios/{id}/estado
+                                         (id=${u.id})}" method="post">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                    <select name="estado" class="form-control-fly
+                                           form-select-fly" style="font-size:.82rem;
+                                           padding:.35rem .7rem;
+                                           min-width:110px;" onchange="this.form.submit()">
+                                        <option value="ACTIVA" th:selected="${u.estado.name()
+                                            == 'ACTIVA'}">
+                                            ACTIVA
+                                        </option>
+                                        <option value="SUSPENDIDA" th:selected="${u.estado.name()
+                                            == 'SUSPENDIDA'}">
+                                            SUSPENDIDA
+                                        </option>
+                                        <option value="INACTIVA" th:selected="${u.estado.name()
+                                            == 'INACTIVA'}">
+                                            INACTIVA
+                                        </option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td style="padding:.85rem 1rem;">
+                                <form th:action="@{/admin/usuarios/{id}/eliminar
+                                         (id=${u.id})}" method="post">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                    <button type="submit" class="btn-brick" style="padding:.35rem .6rem;
+                                           font-size:.8rem;" onclick="return confirm(
+                                        '¿Eliminar este usuario?')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

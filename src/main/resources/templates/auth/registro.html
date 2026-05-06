@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Crear cuenta')}"></head>
+
+<body>
+
+    <div class="auth-container" style="padding:3rem 1rem;">
+        <div class="auth-card" style="max-width:560px;">
+
+            <div class="auth-logo">
+                <div class="logo-icon">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <h2>Crear cuenta</h2>
+                <p>Únete a Fly74 y reserva tu próximo vuelo</p>
+            </div>
+
+            <form th:action="@{/auth/registro/guardar}" method="post" th:object="${usuario}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                <!-- Nombre y apellidos -->
+                <div class="row g-3 mb-0">
+                    <div class="col-md-6">
+                        <div class="input-fly-group">
+                            <i class="bi bi-person input-icon"></i>
+                            <input type="text" th:field="*{nombre}" class="form-control-fly"
+                                style="padding-left:2.8rem;" th:classappend="${#fields.hasErrors(
+                                   'nombre')} ? 'border-danger'" placeholder="Nombre" required>
+                        </div>
+                        <div style="color:var(--brick);font-size:.8rem;
+                                margin-top:-.6rem;margin-bottom:.8rem;" th:if="${#fields.hasErrors('nombre')}"
+                            th:errors="*{nombre}">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-fly-group">
+                            <i class="bi bi-person input-icon"></i>
+                            <input type="text" th:field="*{apellidos}" class="form-control-fly"
+                                style="padding-left:2.8rem;" th:classappend="${#fields.hasErrors(
+                                   'apellidos')} ? 'border-danger'" placeholder="Apellidos" required>
+                        </div>
+                        <div style="color:var(--brick);font-size:.8rem;
+                                margin-top:-.6rem;margin-bottom:.8rem;" th:if="${#fields.hasErrors('apellidos')}"
+                            th:errors="*{apellidos}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="input-fly-group">
+                    <i class="bi bi-envelope input-icon"></i>
+                    <input type="email" th:field="*{email}" class="form-control-fly" style="padding-left:2.8rem;"
+                        th:classappend="${#fields.hasErrors('email')}
+                                       ? 'border-danger'" placeholder="tu@correo.com" required>
+                </div>
+                <div style="color:var(--brick);font-size:.8rem;
+                        margin-top:-.6rem;margin-bottom:.8rem;" th:if="${#fields.hasErrors('email')}"
+                    th:errors="*{email}">
+                </div>
+
+                <!-- Teléfono -->
+                <div class="input-fly-group">
+                    <i class="bi bi-telephone input-icon"></i>
+                    <input type="tel" th:field="*{telefono}" class="form-control-fly" style="padding-left:2.8rem;"
+                        placeholder="Teléfono (opcional)">
+                </div>
+
+                <!-- Contraseña -->
+                <div class="input-fly-group">
+                    <i class="bi bi-lock input-icon"></i>
+                    <input type="password" th:field="*{password}" id="regPass" class="form-control-fly" style="padding-left:2.8rem;
+                              padding-right:3rem;" th:classappend="${#fields.hasErrors('password')}
+                                       ? 'border-danger'" placeholder="Contraseña (mín. 8 caracteres)" required>
+                    <button type="button" onclick="toggleRegPass()" style="position:absolute;right:.8rem;
+                               top:50%;transform:translateY(-50%);
+                               background:none;border:none;
+                               color:var(--sage);cursor:pointer;">
+                        <i class="bi bi-eye" id="regEye"></i>
+                    </button>
+                </div>
+                <div style="color:var(--brick);font-size:.8rem;
+                        margin-top:-.6rem;margin-bottom:.8rem;" th:if="${#fields.hasErrors('password')}"
+                    th:errors="*{password}">
+                </div>
+
+                <button type="submit" class="btn-primary-fly w-100
+                           justify-content-center mt-2" style="padding:.85rem;">
+                    <i class="bi bi-person-check-fill"></i>
+                    Crear cuenta
+                </button>
+            </form>
+
+            <div style="text-align:center;margin-top:1.5rem;
+                    padding-top:1.5rem;
+                    border-top:1px solid rgba(56,102,65,.1);">
+                <span style="color:var(--gray);font-size:.9rem;">
+                    ¿Ya tienes cuenta?
+                </span>
+                <a th:href="@{/auth/login}" style="color:var(--sage);font-weight:700;
+                      text-decoration:none;margin-left:.4rem;">
+                    Inicia sesión
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleRegPass() {
+            const i = document.getElementById('regPass');
+            const e = document.getElementById('regEye');
+            if (i.type === 'password') {
+                i.type = 'text';
+                e.className = 'bi bi-eye-slash';
+            } else {
+                i.type = 'password';
+                e.className = 'bi bi-eye';
+            }
+        }
+    </script>
+</body>
+
+</html>

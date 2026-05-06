@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Reservas')}"></head>
+
+<body style="background:var(--light);">
+    <div style="display:flex;">
+        <div th:replace="~{fragments/sidebar-admin :: sidebar}"></div>
+        <main style="flex:1;padding:2rem;min-width:0;">
+
+            <div style="margin-bottom:2rem;">
+                <div class="section-label">Operaciones</div>
+                <h3 style="font-family:var(--font-display);
+                    color:var(--dark);margin:0;">
+                    Reservas
+                </h3>
+            </div>
+
+            <div th:if="${exito}" class="alert-fly-success mb-4">
+                <i class="bi bi-check-circle-fill"></i>
+                <span th:text="${exito}"></span>
+            </div>
+            <div th:if="${error}" class="alert-fly-error mb-4">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span th:text="${error}"></span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(reservas)}" style="text-align:center;padding:4rem;color:var(--gray);">
+                <i class="bi bi-calendar-x" style="font-size:3rem;color:rgba(56,102,65,.2);
+                  display:block;margin-bottom:1rem;"></i>
+                No hay reservas registradas aún.
+            </div>
+
+            <div th:unless="${#lists.isEmpty(reservas)}" class="table-fly">
+                <table style="width:100%;border-collapse:collapse;">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Cliente</th>
+                            <th>Vuelo</th>
+                            <th>Ruta</th>
+                            <th>Salida</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="r : ${reservas}">
+                            <td style="padding:.85rem 1rem;
+                               color:var(--gray);font-size:.85rem;" th:text="${r.id}">
+                            </td>
+                            <td style="padding:.85rem 1rem;">
+                                <div style="font-weight:600;font-size:.9rem;" th:text="${r.cliente.nombre + ' '
+                                       + r.cliente.apellidos}">
+                                </div>
+                                <div style="font-size:.78rem;color:var(--gray);" th:text="${r.cliente.email}">
+                                </div>
+                            </td>
+                            <td style="padding:.85rem 1rem;
+                               color:var(--gray);font-size:.85rem;" th:text="'#' + ${r.vuelo.id}">
+                            </td>
+                            <td style="padding:.85rem 1rem;">
+                                <span style="font-family:var(--font-display);
+                                     font-weight:700;" th:text="${r.vuelo.origen.codigoIATA}">
+                                </span>
+                                <i class="bi bi-airplane-fill mx-1" style="color:var(--lime);font-size:.75rem;">
+                                </i>
+                                <span style="font-family:var(--font-display);
+                                     font-weight:700;" th:text="${r.vuelo.destino.codigoIATA}">
+                                </span>
+                            </td>
+                            <td style="padding:.85rem 1rem;font-size:.85rem;" th:text="${#temporals.format(
+                            r.vuelo.fechaSalida,'dd/MM/yy HH:mm')}">
+                            </td>
+                            <td style="padding:.85rem 1rem;">
+                                <span style="font-family:var(--font-display);
+                                     font-weight:900;color:var(--hunter);" th:text="'$' + ${#numbers.formatDecimal(
+                                  r.vuelo.precioTrayecto, 1, 2)}">
+                                </span>
+                            </td>
+                            <td style="padding:.85rem 1rem;">
+                                <span th:classappend="${r.estado.name()
+                              == 'CONFIRMADA'} ? 'badge-disponible'
+                              : (${r.estado.name() == 'PENDIENTE'}
+                              ? 'badge-pendiente'
+                              : (${r.estado.name() == 'COMPLETADA'}
+                              ? 'badge-completado'
+                              : 'badge-cancelado'))" th:text="${r.estado}">
+                                </span>
+                            </td>
+                            <td style="padding:.85rem 1rem;">
+                                <div style="display:flex;gap:.4rem;
+                                    flex-wrap:wrap;">
+                                    <a th:href="@{/admin/reservas/{id}
+                                       (id=${r.id})}" class="btn-hunter" style="padding:.35rem .7rem;
+                                      font-size:.8rem;">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <form th:if="${r.estado.name()
+                                          == 'CONFIRMADA'}" th:action="@{/admin/reservas/{id}/completar
+                                             (id=${r.id})}" method="post">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                        <button type="submit" class="btn-primary-fly" style="padding:.35rem .7rem;
+                                               font-size:.8rem;" title="Marcar completada">
+                                            <i class="bi bi-check2-all"></i>
+                                        </button>
+                                    </form>
+                                    <form th:if="${r.estado.name() == 'PENDIENTE'
+                                          or r.estado.name()
+                                          == 'CONFIRMADA'}" th:action="@{/admin/reservas/{id}/cancelar
+                                             (id=${r.id})}" method="post">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                        <button type="submit" class="btn-brick" style="padding:.35rem .6rem;
+                                               font-size:.8rem;" onclick="return confirm(
+                                            '¿Cancelar esta reserva?')">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

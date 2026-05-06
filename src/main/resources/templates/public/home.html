@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/head :: head('Inicio')}"></head>
+
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <img th:src="@{/img/Manuel-Antonio-National-Park.jpg}" alt="Fly74 Charter Costa Rica" class="hero-bg-img">
+
+            <div class="container position-relative" style="z-index:2;">
+                <div class="row align-items-center min-vh-75">
+                    <div class="col-lg-7">
+
+                        <div class="hero-badge animate-fade-up">
+                            <i class="bi bi-patch-check-fill"></i>
+                            Vuelos Charter · Costa Rica
+                        </div>
+
+                        <h1 class="hero-title animate-fade-up delay-1">
+                            Vuela a tu<br>
+                            <span class="accent">destino</span>,<br>
+                            a tu ritmo
+                        </h1>
+
+                        <p class="hero-subtitle animate-fade-up delay-2">
+                            Fly74 conecta Costa Rica desde el aire.
+                            Vuelos charter privados con pilotos certificados,
+                            aeronaves de primer nivel y rutas a cada rincón
+                            del país.
+                        </p>
+
+                        <div class="d-flex gap-3 flex-wrap
+                            animate-fade-up delay-3">
+                            <a th:href="@{/vuelos}" class="btn-primary-fly">
+                                <i class="bi bi-search"></i>
+                                Ver vuelos disponibles
+                            </a>
+                            <a th:href="@{/cotizacion}" class="btn-outline-fly">
+                                <i class="bi bi-envelope"></i>
+                                Cotizar ahora
+                            </a>
+                        </div>
+
+                        <!-- Stats -->
+                        <div style="display:flex;gap:2rem;margin-top:3rem;
+                            flex-wrap:wrap;" class="animate-fade-up delay-4">
+                            <div>
+                                <div style="font-family:var(--font-display);
+                                    font-size:2.2rem;font-weight:900;
+                                    color:var(--lime);line-height:1;">
+                                    10+
+                                </div>
+                                <div style="color:rgba(242,232,207,.6);
+                                    font-size:.82rem;margin-top:.2rem;">
+                                    Destinos
+                                </div>
+                            </div>
+                            <div style="width:1px;
+                                background:rgba(167,201,87,.2);">
+                            </div>
+                            <div>
+                                <div style="font-family:var(--font-display);
+                                    font-size:2.2rem;font-weight:900;
+                                    color:var(--lime);line-height:1;">
+                                    5★
+                                </div>
+                                <div style="color:rgba(242,232,207,.6);
+                                    font-size:.82rem;margin-top:.2rem;">
+                                    Calificación
+                                </div>
+                            </div>
+                            <div style="width:1px;
+                                background:rgba(167,201,87,.2);">
+                            </div>
+                            <div>
+                                <div style="font-family:var(--font-display);
+                                    font-size:2.2rem;font-weight:900;
+                                    color:var(--lime);line-height:1;">
+                                    100%
+                                </div>
+                                <div style="color:rgba(242,232,207,.6);
+                                    font-size:.82rem;margin-top:.2rem;">
+                                    Seguro
+                                </div>
+                            </div>
+                            <div style="width:1px;
+                                background:rgba(167,201,87,.2);">
+                            </div>
+                            <div>
+                                <div style="font-family:var(--font-display);
+                                    font-size:2.2rem;font-weight:900;
+                                    color:var(--lime);line-height:1;">
+                                    24/7
+                                </div>
+                                <div style="color:rgba(242,232,207,.6);
+                                    font-size:.82rem;margin-top:.2rem;">
+                                    Disponible
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avión decorativo -->
+            <div class="hero-plane">
+                <i class="bi bi-airplane-fill"></i>
+            </div>
+        </section>
+
+        <!-- BÚSQUEDA RÁPIDA -->
+        <section class="container" style="margin-top:-3rem;position:relative;z-index:2;
+                margin-bottom:5rem;">
+            <div class="search-bar reveal">
+                <div class="col-12 col-lg-auto" style="flex:1;">
+                    <p style="font-family:var(--font-display);
+                               font-size:1rem;font-weight:700;
+                               color:var(--hunter);margin-bottom:.8rem;">
+                        <i class="bi bi-search me-2" style="color:var(--lime);"></i>
+                        ¿A dónde quieres volar?
+                    </p>
+                </div>
+                <form th:action="@{/vuelos/buscar}" method="get">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label-fly">Origen</label>
+                            <select name="origenId" class="form-control-fly form-select-fly">
+                                <option value="">Cualquier origen</option>
+                                <option th:each="a : ${aeropuertos}" th:value="${a.id}" th:text="${a.nombre
+                                        + ' (' + a.codigoIATA + ')'}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label-fly">Destino</label>
+                            <select name="destinoId" class="form-control-fly form-select-fly">
+                                <option value="">Cualquier destino</option>
+                                <option th:each="a : ${aeropuertos}" th:value="${a.id}" th:text="${a.nombre
+                                        + ' (' + a.codigoIATA + ')'}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn-primary-fly w-100" style="justify-content:center;
+                                   padding:.8rem;">
+                                <i class="bi bi-search"></i>
+                                Buscar vuelos
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════
+     SOBRE NOSOTROS
+══════════════════════════════════════════════════════════ -->
+        <section class="container" style="margin-bottom:6rem;">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5 reveal">
+                    <div style="position:relative;">
+
+                        <!-- Imagen real -->
+                        <img th:src="@{/img/kuma.jpeg}" alt="Fly74 Vuelos" style="width:100%;
+                    border-radius:var(--radius-xl);
+                    box-shadow:var(--shadow-lg);
+                    object-fit:cover;">
+
+                        <!-- Badge flotante (se mantiene) -->
+                        <div style="position:absolute;bottom:-1.5rem;
+            right:-1.5rem;
+            background:white;
+            border-radius:var(--radius-lg);
+            padding:1.2rem 1.5rem;
+            box-shadow:var(--shadow-lg);
+            display:flex;align-items:center;
+            gap:.8rem;">
+
+                            <div style="width:48px;height:48px;
+                background:linear-gradient(135deg,
+                    var(--lime),var(--sage));
+                border-radius:14px;
+                display:flex;align-items:center;
+                justify-content:center;
+                font-size:1.3rem;">
+                                <i class="bi bi-shield-check" style="color:var(--dark);"></i>
+                            </div>
+
+                            <div>
+                                <div style="font-weight:700;color:var(--dark);
+                    font-size:.9rem;">
+                                    Certificados DGAC
+                                </div>
+                                <div style="font-size:.75rem;color:var(--gray);">
+                                    Seguridad garantizada
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Texto -->
+                <div class="col-lg-7 reveal delay-2">
+                    <div class="section-label">Quiénes somos</div>
+                    <h2 class="section-title">
+                        La forma más inteligente de<br>
+                        <span style="color:var(--hunter);">
+                            volar en Costa Rica
+                        </span>
+                    </h2>
+                    <p style="color:var(--gray);font-size:1rem;
+                       line-height:1.8;margin-bottom:1.5rem;">
+                        Fly74 nació con una misión clara: hacer que los
+                        vuelos privados sean accesibles, confiables y
+                        emocionantes. Somos una empresa costarricense
+                        especializada en vuelos charter que conecta cada
+                        provincia del país con rapidez y estilo.
+                    </p>
+                    <p style="color:var(--gray);font-size:1rem;
+                       line-height:1.8;margin-bottom:2rem;">
+                        Contamos con pilotos certificados por la Dirección
+                        General de Aviación Civil (DGAC), aeronaves
+                        modernas con mantenimiento al día, y un equipo
+                        comprometido con tu experiencia de vuelo.
+                    </p>
+
+                    <!-- Puntos clave -->
+                    <div style="display:flex;flex-direction:column;gap:.8rem;
+                        margin-bottom:2rem;">
+                        <div th:each="item :
+                    ${ {'Pilotos con licencia CPL y ATPL certificados',
+                       'Aeronaves con inspección técnica vigente',
+                       'Cobertura en las 7 provincias de Costa Rica',
+                       'Reservas online 24/7 con confirmación inmediata'} }"
+                            style="display:flex;align-items:center;gap:.8rem;">
+                            <div style="width:24px;height:24px;
+                                background:linear-gradient(135deg,
+                                    var(--lime),var(--sage));
+                                border-radius:50%;
+                                display:flex;align-items:center;
+                                justify-content:center;
+                                flex-shrink:0;font-size:.75rem;">
+                                <i class="bi bi-check" style="color:var(--dark);
+                                  font-weight:800;"></i>
+                            </div>
+                            <span style="color:var(--dark);font-size:.95rem;" th:text="${item}">
+                            </span>
+                        </div>
+                    </div>
+
+                    <a th:href="@{/vuelos}" class="btn-primary-fly">
+                        <i class="bi bi-airplane-fill"></i>
+                        Ver vuelos disponibles
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════
+     DESTINOS DESDE LA BD
+══════════════════════════════════════════════════════════ -->
+        <section style="background:var(--light);padding:5rem 0;">
+            <div class="container">
+                <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+                    <div class="section-label" style="justify-content:center;">
+                        Aeropuertos
+                    </div>
+                    <h2 class="section-title">
+                        Destinos que operamos
+                    </h2>
+                    <p class="section-subtitle">
+                        Desde las playas del Pacífico hasta el Caribe,
+                        llegamos donde tú necesitas.
+                    </p>
+                </div>
+
+                <!-- Sin destinos en BD -->
+                <div th:if="${#lists.isEmpty(destinos)}" style="text-align:center;padding:3rem;color:var(--gray);">
+                    <i class="bi bi-geo-alt" style="font-size:3rem;color:rgba(56,102,65,.2);
+                      display:block;margin-bottom:1rem;"></i>
+                    Próximamente nuevos destinos.
+                </div>
+
+                <div th:unless="${#lists.isEmpty(destinos)}" class="row g-4">
+                    <div th:each="dest, stat : ${destinos}" class="col-md-4 reveal"
+                        th:classappend="'delay-' + ${stat.index}">
+                        <div style="background:white;
+                            border-radius:var(--radius-lg);
+                            overflow:hidden;
+                            box-shadow:var(--shadow-sm);
+                            border:1px solid rgba(56,102,65,.08);
+                            transition:var(--transition);
+                            height:100%;" onmouseover="this.style.transform='translateY(-6px)';
+                                  this.style.boxShadow=
+                                  '0 20px 50px rgba(56,102,65,.18)';" onmouseout="this.style.transform='translateY(0)';
+                                 this.style.boxShadow=
+                                 '0 2px 12px rgba(56,102,65,.10)';">
+
+                            <!-- Foto -->
+                            <div style="height:200px;overflow:hidden;
+                                position:relative;">
+                                <img th:if="${dest.foto}" th:src="@{${dest.foto}}" style="width:100%;height:100%;
+                                    object-fit:cover;
+                                    transition:transform .5s ease;" onmouseover="this.style.transform='scale(1.05)'"
+                                    onmouseout="this.style.transform='scale(1)'" th:alt="${dest.nombre}">
+                                <div th:unless="${dest.foto}" style="width:100%;height:100%;
+                                    background:linear-gradient(135deg,
+                                        var(--hunter),var(--sage));
+                                    display:flex;align-items:center;
+                                    justify-content:center;
+                                    font-size:4rem;
+                                    color:rgba(255,255,255,.3);">
+                                    <i class="bi bi-geo-alt"></i>
+                                </div>
+
+                                <!-- Overlay con código IATA -->
+                                <div style="position:absolute;inset:0;
+                                    background:linear-gradient(to top,
+                                        rgba(26,46,27,.8) 0%,
+                                        transparent 60%);
+                                    display:flex;align-items:flex-end;
+                                    padding:1rem;">
+                                    <div>
+                                        <div style="font-family:var(--font-display);
+                                            font-size:2rem;font-weight:900;
+                                            color:white;line-height:1;" th:text="${dest.codigoIATA}">
+                                        </div>
+                                        <div style="color:var(--lime);
+                                            font-size:.75rem;
+                                            font-weight:600;" th:text="${dest.tipo}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Info -->
+                            <div style="padding:1.4rem;">
+                                <h5 style="font-family:var(--font-display);
+                                   font-weight:700;color:var(--dark);
+                                   margin-bottom:.4rem;" th:text="${dest.nombre}">
+                                </h5>
+                                <div style="font-size:.82rem;color:var(--gray);
+                                    margin-bottom:.8rem;
+                                    display:flex;align-items:center;
+                                    gap:.4rem;">
+                                    <i class="bi bi-map" style="color:var(--lime);"></i>
+                                    <span th:text="${dest.provincia}"></span>
+                                </div>
+                                <p th:if="${dest.descripcion}" style="font-size:.83rem;color:var(--gray);
+                                  margin-bottom:1rem;line-height:1.6;
+                                  overflow:hidden;
+                                  display:-webkit-box;
+                                  -webkit-line-clamp:2;
+                                  -webkit-box-orient:vertical;" th:text="${dest.descripcion}">
+                                </p>
+                                <a th:href="@{/vuelos/buscar(destinoId=${dest.id})}" style="display:inline-flex;align-items:center;
+                                  gap:.4rem;color:var(--hunter);
+                                  font-weight:700;font-size:.85rem;
+                                  text-decoration:none;
+                                  transition:gap .2s ease;" onmouseover="this.style.gap='.7rem'"
+                                    onmouseout="this.style.gap='.4rem'">
+                                    Ver vuelos disponibles
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+                    <a th:href="@{/destinos}" class="btn-hunter">
+                        <i class="bi bi-geo-alt"></i>
+                        Ver todos los destinos
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- AERONAVES DESDE LA BD -->
+        <section style="background:var(--dark);padding:5rem 0;" th:unless="${#lists.isEmpty(aeronaves)}">
+            <div class="container">
+                <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+                    <div class="section-label" style="justify-content:center;color:var(--lime);">
+                        Nuestra flota
+                    </div>
+                    <h2 style="font-family:var(--font-display);
+                        font-size:2.2rem;color:var(--cream);
+                        margin-bottom:.5rem;">
+                        Aeronaves de primer nivel
+                    </h2>
+                    <p style="color:rgba(242,232,207,.55);
+                       max-width:500px;margin:0 auto;">
+                        Todas nuestras aeronaves cuentan con mantenimiento
+                        técnico vigente y certificación DGAC.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <div th:each="aeronave, stat : ${aeronaves}" class="col-md-4 reveal"
+                        th:classappend="'delay-' + ${stat.index}">
+                        <div style="background:rgba(255,255,255,.05);
+                            border:1px solid rgba(167,201,87,.15);
+                            border-radius:var(--radius-lg);
+                            overflow:hidden;
+                            transition:var(--transition);height:100%;" onmouseover="this.style.background=
+                                  'rgba(167,201,87,.08)';
+                                  this.style.borderColor=
+                                  'rgba(167,201,87,.4)';" onmouseout="this.style.background=
+                                 'rgba(255,255,255,.05)';
+                                 this.style.borderColor=
+                                 'rgba(167,201,87,.15)';">
+
+                            <!-- Foto -->
+                            <div style="height:180px;overflow:hidden;
+                                position:relative;">
+                                <img th:if="${aeronave.foto}" th:src="@{${aeronave.foto}}" style="width:100%;height:100%;
+                                    object-fit:cover;opacity:.85;" th:alt="${aeronave.modelo}">
+                                <div th:unless="${aeronave.foto}" style="width:100%;height:100%;
+                                    background:linear-gradient(135deg,
+                                        rgba(56,102,65,.3),
+                                        rgba(167,201,87,.15));
+                                    display:flex;align-items:center;
+                                    justify-content:center;
+                                    font-size:4rem;
+                                    color:rgba(167,201,87,.4);">
+                                    <i class="bi bi-airplane"></i>
+                                </div>
+                                <!-- Matrícula -->
+                                <div style="position:absolute;
+                                    top:.8rem;right:.8rem;
+                                    background:rgba(26,46,27,.9);
+                                    color:var(--lime);
+                                    padding:.25rem .7rem;
+                                    border-radius:50px;
+                                    font-size:.72rem;
+                                    font-weight:700;
+                                    font-family:monospace;" th:text="${aeronave.matricula}">
+                                </div>
+                            </div>
+
+                            <div style="padding:1.4rem;">
+                                <h5 style="font-family:var(--font-display);
+                                   color:var(--cream);font-weight:700;
+                                   margin-bottom:.4rem;" th:text="${aeronave.modelo}">
+                                </h5>
+
+                                <!-- Stats de la aeronave -->
+                                <div style="display:grid;
+                                    grid-template-columns:1fr 1fr;
+                                    gap:.6rem;margin-bottom:1rem;">
+                                    <div style="background:rgba(255,255,255,.05);
+                                        border-radius:8px;padding:.7rem;
+                                        text-align:center;">
+                                        <div style="font-family:var(--font-display);
+                                            font-size:1.4rem;
+                                            font-weight:900;
+                                            color:var(--lime);" th:text="${aeronave.capacidadPasajeros}">
+                                        </div>
+                                        <div style="font-size:.7rem;
+                                            color:rgba(242,232,207,.5);">
+                                            Pasajeros
+                                        </div>
+                                    </div>
+                                    <div style="background:rgba(255,255,255,.05);
+                                        border-radius:8px;padding:.7rem;
+                                        text-align:center;">
+                                        <div style="font-size:1.2rem;
+                                            color:var(--lime);">
+                                            <i class="bi bi-patch-check-fill"></i>
+                                        </div>
+                                        <div style="font-size:.7rem;
+                                            color:rgba(242,232,207,.5);">
+                                            Certificada
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p th:if="${aeronave.descripcion}" style="color:rgba(242,232,207,.5);
+                                  font-size:.82rem;margin:0;
+                                  line-height:1.6;" th:text="${aeronave.descripcion}">
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PILOTOS DESDE LA BD -->
+        <section style="padding:5rem 0;" th:unless="${#lists.isEmpty(pilotos)}">
+            <div class="container">
+                <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+                    <div class="section-label" style="justify-content:center;">
+                        Nuestro equipo
+                    </div>
+                    <h2 class="section-title">
+                        Pilotos certificados
+                    </h2>
+                    <p class="section-subtitle">
+                        Profesionales con años de experiencia en vuelos
+                        nacionales e internacionales.
+                    </p>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <div th:each="piloto, stat : ${pilotos}" class="col-md-4 reveal"
+                        th:classappend="'delay-' + ${stat.index}">
+                        <div style="background:white;
+                            border-radius:var(--radius-lg);
+                            padding:2rem;text-align:center;
+                            border:1px solid rgba(56,102,65,.08);
+                            box-shadow:var(--shadow-sm);
+                            transition:var(--transition);" onmouseover="this.style.transform='translateY(-5px)';
+                                  this.style.boxShadow=
+                                  '0 15px 40px rgba(56,102,65,.14)';" onmouseout="this.style.transform='translateY(0)';
+                                 this.style.boxShadow=
+                                 '0 2px 12px rgba(56,102,65,.1)';">
+
+                            <!-- Foto -->
+                            <div style="margin:0 auto 1.2rem;width:100px;
+                                height:100px;position:relative;">
+                                <img th:if="${piloto.fotoPerfil}" th:src="@{${piloto.fotoPerfil}}" style="width:100%;height:100%;
+                                    border-radius:50%;
+                                    object-fit:cover;
+                                    border:4px solid var(--lime);">
+                                <div th:unless="${piloto.fotoPerfil}" style="width:100%;height:100%;
+                                    border-radius:50%;
+                                    background:linear-gradient(135deg,
+                                        var(--sage),var(--hunter));
+                                    display:flex;align-items:center;
+                                    justify-content:center;
+                                    font-size:2.5rem;
+                                    color:rgba(242,232,207,.8);
+                                    border:4px solid var(--lime);">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                <!-- Badge licencia -->
+                                <div style="position:absolute;
+                                    bottom:-4px;right:-4px;
+                                    background:var(--hunter);
+                                    color:var(--lime);
+                                    padding:.15rem .5rem;
+                                    border-radius:50px;
+                                    font-size:.68rem;
+                                    font-weight:700;
+                                    border:2px solid white;" th:text="${piloto.licencia}">
+                                </div>
+                            </div>
+
+                            <h5 style="font-family:var(--font-display);
+                               font-weight:700;color:var(--dark);
+                               margin-bottom:.2rem;" th:text="${piloto.nombre + ' '
+                                  + piloto.apellidos}">
+                            </h5>
+                            <div style="color:var(--sage);font-size:.82rem;
+                                font-weight:600;margin-bottom:.8rem;">
+                                Piloto Certificado
+                            </div>
+
+                            <!-- Horas de vuelo -->
+                            <div th:if="${piloto.horasVuelo}" style="display:inline-flex;
+                                align-items:center;gap:.4rem;
+                                background:rgba(56,102,65,.06);
+                                border-radius:50px;
+                                padding:.35rem .9rem;
+                                font-size:.8rem;
+                                color:var(--hunter);
+                                font-weight:600;
+                                margin-bottom:1rem;">
+                                <i class="bi bi-clock"></i>
+                                <span th:text="${piloto.horasVuelo}"></span>
+                                horas de vuelo
+                            </div>
+
+                            <!-- Biografía -->
+                            <p th:if="${piloto.biografia}" style="color:var(--gray);font-size:.83rem;
+                              line-height:1.6;margin:0;" th:text="${piloto.biografia}">
+                            </p>
+                            <p th:unless="${piloto.biografia}" style="color:var(--gray);font-size:.83rem;
+                              margin:0;">
+                                Piloto con experiencia en vuelos charter
+                                nacionales.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════
+     POR QUÉ ELEGIRNOS
+══════════════════════════════════════════════════════════ -->
+        <section style="background:var(--light);padding:5rem 0;">
+            <div class="container">
+                <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+                    <div class="section-label" style="justify-content:center;">
+                        Nuestras ventajas
+                    </div>
+                    <h2 class="section-title">
+                        ¿Por qué volar con Fly74?
+                    </h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div style="background:white;border-radius:var(--radius-lg);
+                            padding:2rem;text-align:center;height:100%;
+                            border:1px solid rgba(56,102,65,.08);
+                            box-shadow:var(--shadow-sm);
+                            transition:var(--transition);" onmouseover="this.style.borderColor=
+                                  'rgba(167,201,87,.4)';
+                                  this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor=
+                                 'rgba(56,102,65,.08)';
+                                 this.style.transform='translateY(0)';">
+                            <div style="width:64px;height:64px;
+                                background:linear-gradient(135deg,
+                                    rgba(56,102,65,.1),
+                                    rgba(167,201,87,.15));
+                                border-radius:20px;
+                                display:flex;align-items:center;
+                                justify-content:center;
+                                font-size:1.6rem;color:var(--hunter);
+                                margin:0 auto 1.2rem;">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h6 style="font-family:var(--font-display);
+                                color:var(--dark);margin-bottom:.5rem;">
+                                Seguridad certificada
+                            </h6>
+                            <p style="color:var(--gray);font-size:.83rem;
+                               margin:0;line-height:1.6;">
+                                Pilotos y aeronaves con certificación
+                                vigente de la DGAC de Costa Rica.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal delay-1">
+                        <div style="background:white;border-radius:var(--radius-lg);
+                            padding:2rem;text-align:center;height:100%;
+                            border:1px solid rgba(56,102,65,.08);
+                            box-shadow:var(--shadow-sm);
+                            transition:var(--transition);" onmouseover="this.style.borderColor=
+                                  'rgba(167,201,87,.4)';
+                                  this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor=
+                                 'rgba(56,102,65,.08)';
+                                 this.style.transform='translateY(0)';">
+                            <div style="width:64px;height:64px;
+                                background:linear-gradient(135deg,
+                                    rgba(56,102,65,.1),
+                                    rgba(167,201,87,.15));
+                                border-radius:20px;
+                                display:flex;align-items:center;
+                                justify-content:center;
+                                font-size:1.6rem;color:var(--hunter);
+                                margin:0 auto 1.2rem;">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <h6 style="font-family:var(--font-display);
+                                color:var(--dark);margin-bottom:.5rem;">
+                                Flexibilidad total
+                            </h6>
+                            <p style="color:var(--gray);font-size:.83rem;
+                               margin:0;line-height:1.6;">
+                                Vuelos a tu horario, sin escalas y sin
+                                esperas. El avión es tuyo.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal delay-2">
+                        <div style="background:white;border-radius:var(--radius-lg);
+                            padding:2rem;text-align:center;height:100%;
+                            border:1px solid rgba(56,102,65,.08);
+                            box-shadow:var(--shadow-sm);
+                            transition:var(--transition);" onmouseover="this.style.borderColor=
+                                  'rgba(167,201,87,.4)';
+                                  this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor=
+                                 'rgba(56,102,65,.08)';
+                                 this.style.transform='translateY(0)';">
+                            <div style="width:64px;height:64px;
+                                background:linear-gradient(135deg,
+                                    rgba(56,102,65,.1),
+                                    rgba(167,201,87,.15));
+                                border-radius:20px;
+                                display:flex;align-items:center;
+                                justify-content:center;
+                                font-size:1.6rem;color:var(--hunter);
+                                margin:0 auto 1.2rem;">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <h6 style="font-family:var(--font-display);
+                                color:var(--dark);margin-bottom:.5rem;">
+                                Todo Costa Rica
+                            </h6>
+                            <p style="color:var(--gray);font-size:.83rem;
+                               margin:0;line-height:1.6;">
+                                Desde Guanacaste hasta el Caribe. Llegamos
+                                a donde los vuelos regulares no llegan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal delay-3">
+                        <div style="background:white;border-radius:var(--radius-lg);
+                            padding:2rem;text-align:center;height:100%;
+                            border:1px solid rgba(56,102,65,.08);
+                            box-shadow:var(--shadow-sm);
+                            transition:var(--transition);" onmouseover="this.style.borderColor=
+                                  'rgba(167,201,87,.4)';
+                                  this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor=
+                                 'rgba(56,102,65,.08)';
+                                 this.style.transform='translateY(0)';">
+                            <div style="width:64px;height:64px;
+                                background:linear-gradient(135deg,
+                                    rgba(56,102,65,.1),
+                                    rgba(167,201,87,.15));
+                                border-radius:20px;
+                                display:flex;align-items:center;
+                                justify-content:center;
+                                font-size:1.6rem;color:var(--hunter);
+                                margin:0 auto 1.2rem;">
+                                <i class="bi bi-headset"></i>
+                            </div>
+                            <h6 style="font-family:var(--font-display);
+                                color:var(--dark);margin-bottom:.5rem;">
+                                Atención personalizada
+                            </h6>
+                            <p style="color:var(--gray);font-size:.83rem;
+                               margin:0;line-height:1.6;">
+                                Equipo disponible 24/7 para coordinar
+                                tu vuelo y resolver cualquier consulta.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════
+     PROCESO: CÓMO FUNCIONA
+══════════════════════════════════════════════════════════ -->
+        <section style="padding:5rem 0;">
+            <div class="container">
+                <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+                    <div class="section-label" style="justify-content:center;">
+                        Simple y rápido
+                    </div>
+                    <h2 class="section-title">
+                        ¿Cómo funciona?
+                    </h2>
+                </div>
+                <div class="row g-4">
+                    <div th:each="paso :
+                ${ {{'1','bi bi-search','Busca tu vuelo',
+                    'Filtra por origen y destino. Todos los vuelos disponibles están listos para reservar.'},
+                   {'2','bi bi-calendar-check','Reserva en segundos',
+                    'Selecciona el vuelo, revisa los detalles y confirma tu reserva con un solo clic.'},
+                   {'3','bi bi-credit-card','Paga de forma segura',
+                    'Procesamos tu pago de forma segura. Aceptamos tarjetas de crédito y débito.'},
+                   {'4','bi bi-airplane-fill','¡A volar!',
+                    'Recibirás confirmación por correo con todos los detalles de tu vuelo charter.'}} }"
+                        class="col-md-6 col-lg-3 reveal">
+                        <div style="text-align:center;padding:1rem;">
+                            <div style="position:relative;margin-bottom:1.5rem;">
+                                <div style="width:72px;height:72px;
+                                    background:linear-gradient(135deg,
+                                        var(--hunter),var(--sage));
+                                    border-radius:50%;
+                                    display:flex;align-items:center;
+                                    justify-content:center;
+                                    font-size:1.6rem;color:white;
+                                    margin:0 auto;">
+                                    <i th:class="${paso[1]}"></i>
+                                </div>
+                                <div style="position:absolute;
+                                    top:-8px;right:calc(50% - 44px);
+                                    width:28px;height:28px;
+                                    background:var(--lime);
+                                    border-radius:50%;
+                                    display:flex;align-items:center;
+                                    justify-content:center;
+                                    font-size:.8rem;font-weight:900;
+                                    color:var(--dark);" th:text="${paso[0]}">
+                                </div>
+                            </div>
+                            <h6 style="font-family:var(--font-display);
+                                color:var(--dark);margin-bottom:.5rem;" th:text="${paso[2]}">
+                            </h6>
+                            <p style="color:var(--gray);font-size:.83rem;
+                               margin:0;line-height:1.6;" th:text="${paso[3]}">
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════
+     TESTIMONIOS
+══════════════════════════════════════════════════════════ -->
+        <section style="background:var(--light);padding:5rem 0;">
+            <div class="container">
+                <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+                    <div class="section-label" style="justify-content:center;">
+                        Lo que dicen nuestros clientes
+                    </div>
+                    <h2 class="section-title">Testimonios</h2>
+                </div>
+                <div class="row g-4">
+                    <div th:each="t :
+                ${ {{'Carlos M.','San José','Vuelo increíble de San José a Quepos. El piloto fue muy profesional y la aeronave estaba en perfectas condiciones. Lo recomiendo al 100%.','5'},
+                   {'Ana R.','Liberia','Reservé para un viaje de negocios urgente. En menos de 2 horas tenía todo confirmado. Servicio excepcional y precio justo.','5'},
+                   {'Roberto V.','Guanacaste','La mejor experiencia de vuelo que he tenido en Costa Rica. El proceso de reserva es súper sencillo y el vuelo fue perfecto.','5'}} }"
+                        class="col-md-4 reveal">
+                        <div style="background:white;
+                            border-radius:var(--radius-lg);
+                            padding:2rem;height:100%;
+                            border:1px solid rgba(56,102,65,.08);
+                            box-shadow:var(--shadow-sm);
+                            position:relative;">
+
+                            <!-- Comillas decorativas -->
+                            <div style="position:absolute;top:1.2rem;right:1.5rem;
+                                font-family:Georgia,serif;
+                                font-size:5rem;color:rgba(56,102,65,.08);
+                                line-height:1;font-weight:900;">
+                                "
+                            </div>
+
+                            <!-- Estrellas -->
+                            <div style="color:var(--lime);font-size:.9rem;
+                                margin-bottom:1rem;">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+
+                            <p style="color:var(--dark);font-size:.9rem;
+                               line-height:1.7;margin-bottom:1.5rem;
+                               font-style:italic;" th:text="${t[2]}">
+                            </p>
+
+                            <!-- Autor -->
+                            <div style="display:flex;align-items:center;
+                                gap:.8rem;">
+                                <div style="width:42px;height:42px;
+                                    background:linear-gradient(135deg,
+                                        var(--sage),var(--hunter));
+                                    border-radius:50%;
+                                    display:flex;align-items:center;
+                                    justify-content:center;
+                                    font-weight:700;color:white;
+                                    font-size:.9rem;" th:text="${t[0].charAt(0)}">
+                                </div>
+                                <div>
+                                    <div style="font-weight:700;
+                                        color:var(--dark);
+                                        font-size:.9rem;" th:text="${t[0]}">
+                                    </div>
+                                    <div style="font-size:.78rem;
+                                        color:var(--gray);" th:text="${t[1]}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════════════════════════ -->
+        <section style="background:linear-gradient(135deg,
+                var(--hunter) 0%,var(--sage) 100%);
+                padding:6rem 0;position:relative;overflow:hidden;">
+
+            <!-- Elementos decorativos -->
+            <div style="position:absolute;top:-50%;right:-5%;
+                width:400px;height:400px;
+                background:rgba(255,255,255,.04);
+                border-radius:50%;"></div>
+            <div style="position:absolute;bottom:-30%;left:-5%;
+                width:300px;height:300px;
+                background:rgba(167,201,87,.08);
+                border-radius:50%;"></div>
+            <div style="position:absolute;top:10%;left:5%;
+                font-size:8rem;
+                color:rgba(255,255,255,.04);
+                line-height:1;">
+                <i class="bi bi-airplane-fill"></i>
+            </div>
+
+            <div class="container" style="position:relative;z-index:1;">
+                <div style="max-width:620px;margin:0 auto;text-align:center;" class="reveal">
+                    <div style="font-size:.82rem;font-weight:700;
+                        letter-spacing:.15em;
+                        text-transform:uppercase;
+                        color:rgba(242,232,207,.7);
+                        margin-bottom:1rem;">
+                        ¿Listo para despegar?
+                    </div>
+                    <h2 style="font-family:var(--font-display);
+                        font-size:2.8rem;font-weight:900;
+                        color:var(--cream);margin-bottom:1rem;
+                        line-height:1.1;">
+                        Tu próximo vuelo charter
+                        te espera en Fly74
+                    </h2>
+                    <p style="color:rgba(242,232,207,.7);
+                       font-size:1rem;margin-bottom:2.5rem;">
+                        Reserva en minutos, vuela en horas. Sin escalas,
+                        sin filas, sin complicaciones.
+                    </p>
+                    <div style="display:flex;gap:1rem;
+                        justify-content:center;flex-wrap:wrap;" class="reveal delay-1">
+                        <a th:href="@{/vuelos}" class="btn-primary-fly" style="padding:.9rem 2.2rem;font-size:1rem;">
+                            <i class="bi bi-airplane-fill"></i>
+                            Ver vuelos disponibles
+                        </a>
+                        <a th:href="@{/cotizacion}" class="btn-outline-fly"
+                            style="padding:.9rem 2.2rem;font-size:1rem;">
+                            <i class="bi bi-envelope"></i>
+                            Solicitar cotización
+                        </a>
+                    </div>
+
+                    <!-- Login hint para anónimos -->
+                    <div sec:authorize="isAnonymous()" style="margin-top:1.5rem;font-size:.85rem;
+                        color:rgba(242,232,207,.55);">
+                        ¿Primera vez?
+                        <a th:href="@{/auth/registro}" style="color:var(--lime);font-weight:700;
+                          text-decoration:none;">
+                            Crea tu cuenta gratis
+                        </a>
+                        y reserva en segundos.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll reveal
+        const revealObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    revealObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal')
+            .forEach(el => revealObs.observe(el));
+    </script>
+</body>
+
+</html>

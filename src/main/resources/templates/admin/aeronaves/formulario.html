@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Aeronave - Formulario')}"></head>
+
+<body class="admin-shell">
+
+    <div class="admin-layout">
+        <div th:replace="~{fragments/sidebar-admin :: sidebar}"></div>
+
+        <main class="admin-main">
+
+            <div class="admin-page-header">
+                <div>
+                    <a th:href="@{/admin/aeronaves}" class="admin-back-link">
+                        <i class="bi bi-arrow-left"></i>Volver a aeronaves
+                    </a>
+                    <div class="section-label">Flota</div>
+                    <h4 class="admin-page-title">
+                        <i class="bi bi-airplane me-2" style="color:var(--lime);"></i>
+                        <span th:text="${aeronave.id != null ? 'Editar Aeronave' : 'Nueva Aeronave'}"></span>
+                    </h4>
+                </div>
+            </div>
+
+            <!-- Alertas -->
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+                <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <div class="card admin-form-card border-0">
+                <div class="card-body">
+                    <form th:action="@{/admin/aeronaves/guardar}" th:object="${aeronave}" method="post"
+                        enctype="multipart/form-data">
+
+                        <input type="hidden" th:field="*{id}" />
+                        <input type="hidden" th:field="*{foto}">
+
+                        <div class="row g-3">
+
+                            <!-- Matrícula -->
+                            <div class="col-md-4">
+                                <label for="matricula" class="form-label">Matrícula *</label>
+                                <input type="text" class="form-control" id="matricula" th:field="*{matricula}" required
+                                    placeholder="Ej: TI-FLY" maxlength="20" style="text-transform: uppercase;">
+                                <div class="form-text">Matrícula única de la aeronave</div>
+                            </div>
+
+                            <!-- Modelo -->
+                            <div class="col-md-4">
+                                <label for="modelo" class="form-label">Modelo *</label>
+                                <input type="text" class="form-control" id="modelo" th:field="*{modelo}" required
+                                    placeholder="Ej: Boeing 737-800">
+                            </div>
+
+                            <!-- Estado -->
+                            <div class="col-md-4">
+                                <label for="estado" class="form-label">Estado *</label>
+                                <select class="form-select" id="estado" th:field="*{estado}" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
+                                </select>
+                            </div>
+
+                            <!-- Capacidad de pasajeros -->
+                            <div class="col-md-4">
+                                <label for="capacidadPasajeros" class="form-label">Capacidad de Pasajeros *</label>
+                                <input type="number" class="form-control" id="capacidadPasajeros"
+                                    th:field="*{capacidadPasajeros}" required min="1" max="500" placeholder="Ej: 180">
+                            </div>
+
+                            <!-- Capacidad de carga -->
+                            <div class="col-md-4">
+                                <label for="capacidadCargaKg" class="form-label">Capacidad de Carga (kg)</label>
+                                <input type="number" class="form-control" id="capacidadCargaKg"
+                                    th:field="*{capacidadCargaKg}" min="0" step="0.01" placeholder="Ej: 15000">
+                            </div>
+
+                            <!-- Foto actual (si existe) -->
+                            <div class="col-md-4" th:if="${aeronave.foto != null}">
+                                <label class="form-label">Foto Actual</label>
+                                <div class="admin-photo-preview">
+                                    <img th:src="@{${aeronave.foto}}" alt="Foto aeronave" class="img-fluid"
+                                        style="max-height: 100px;">
+                                </div>
+                            </div>
+
+                            <!-- Nueva foto -->
+                            <div class="col-md-4">
+                                <label for="fotoFile" class="form-label">
+                                    <span th:if="${aeronave.foto != null}">Reemplazar foto</span>
+                                    <span th:unless="${aeronave.foto != null}">Foto</span>
+                                </label>
+                                <input type="file" class="form-control" id="fotoFile" name="fotoFile" accept="image/*">
+                                <div class="form-text">Formats: JPG, PNG, WEBP (max 2MB)</div>
+                            </div>
+
+                            <!-- Descripción -->
+                            <div class="col-12">
+                                <label for="descripcion" class="form-label">Descripción</label>
+                                <textarea class="form-control" id="descripcion" th:field="*{descripcion}" rows="4"
+                                    placeholder="Descripción de la aeronave, equipamiento, servicios..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <a th:href="@{/admin/aeronaves}" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-lg me-1"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-check-lg me-1"></i>
+                                <span th:text="${aeronave.id != null} ? 'Actualizar' : 'Guardar'}"></span>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('matricula').addEventListener('input', function () {
+            this.value = this.value.toUpperCase();
+        });
+    </script>
+</body>
+
+</html>

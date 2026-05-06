@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+    <nav th:fragment="navbar" class="navbar-fly74">
+        <div class="container">
+            <div class="d-flex align-items-center
+                    justify-content-between w-100">
+
+                <a class="navbar-brand d-flex align-items-center gap-3" th:href="@{/}">
+
+                    <!-- Logo -->
+                    <div class="brand-icon shadow-sm d-flex align-items-center justify-content-center">
+                        <img th:src="@{/img/Logo de Fly74 con av.png}" alt="Fly74 Charter Costa Rica - Logo"
+                            class="brand-logo img-fluid" loading="lazy">
+                    </div>
+
+                    <!-- Texto -->
+                    <div class="brand-text d-flex flex-column lh-sm">
+                        <span class="brand-name fw-bold fs-4">Fly74</span>
+                        <small class="brand-subtitle text-muted" style="font-size:.75rem;">
+                            Operated by <span class="highlight fw-semibold">Charq Estudio</span>
+                        </small>
+                    </div>
+
+                </a>
+
+
+                <!-- Nav links desktop -->
+                <ul class="nav d-none d-lg-flex align-items-center gap-1">
+                    <li><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                    <li><a class="nav-link" th:href="@{/vuelos}">Vuelos</a></li>
+                    <li><a class="nav-link" th:href="@{/destinos}">Destinos</a></li>
+                    <li><a class="nav-link" th:href="@{/cotizacion}">Cotizar</a></li>
+                </ul>
+
+                <!-- Acciones -->
+                <div class="d-flex align-items-center gap-2">
+                    <button class="navbar-mobile-toggle d-lg-none" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarMobileMenu" aria-controls="navbarMobileMenu" aria-expanded="false"
+                        aria-label="Abrir menu">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <!-- Anónimo -->
+                    <div sec:authorize="isAnonymous()" class="d-none d-lg-flex align-items-center gap-2">
+                        <a th:href="@{/auth/login}" class="nav-link d-none d-md-block">
+                            Iniciar sesión
+                        </a>
+                        <a th:href="@{/auth/registro}" class="btn-nav-primary">
+                            Registrarse
+                        </a>
+                    </div>
+
+                    <!-- Autenticado -->
+                    <div sec:authorize="isAuthenticated()" class="dropdown">
+                        <button class="nav-link dropdown-toggle
+                                   d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" style="background:none;border:none;
+                                   cursor:pointer;">
+                            <div style="width:34px;height:34px;
+                                    background:linear-gradient(135deg,
+                                        var(--lime),var(--sage));
+                                    border-radius:50%;
+                                    display:flex;align-items:center;
+                                    justify-content:center;
+                                    font-size:.9rem;color:var(--dark);
+                                    font-weight:700;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <span class="d-none d-md-inline" th:if="${nombreUsuario}" th:text="${nombreUsuario}" style="color:rgba(242,232,207,.85);
+                                     font-size:.9rem;">
+                            </span>
+                            <span class="d-none d-md-inline" th:unless="${nombreUsuario}" sec:authentication="name"
+                                style="color:rgba(242,232,207,.85);
+                                     font-size:.9rem;">
+                            </span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            <li sec:authorize="hasRole('CLIENTE')">
+                                <a class="dropdown-item" th:href="@{/perfil}">
+                                    <i class="bi bi-person me-2"></i>
+                                    Mi perfil
+                                </a>
+                            </li>
+                            <li sec:authorize="hasRole('PILOTO')">
+                                <a class="dropdown-item" th:href="@{/piloto/perfil}">
+                                    <i class="bi bi-person-badge me-2"></i>
+                                    Mi perfil
+                                </a>
+                            </li>
+                            <li sec:authorize="hasRole('ADMIN')">
+                                <a class="dropdown-item" th:href="@{/admin/dashboard}">
+                                    <i class="bi bi-speedometer2 me-2"></i>
+                                    Panel Admin
+                                </a>
+                            </li>
+                            <li sec:authorize="hasRole('ADMIN')">
+                                <a class="dropdown-item" th:href="@{/admin/perfil}">
+                                    <i class="bi bi-person-gear me-2"></i>
+                                    Mi perfil
+                                </a>
+                            </li>
+
+                            <li>
+                                <hr class="dropdown-divider" style="border-color:rgba(167,201,87,.15);">
+                            </li>
+
+                            <li>
+                                <form th:action="@{/auth/logout}" method="post">
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="bi bi-box-arrow-right me-2"></i>
+                                        Cerrar sesión
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nav links mobile -->
+            <div class="collapse navbar-mobile-menu d-lg-none" id="navbarMobileMenu">
+                <a class="nav-link" th:href="@{/}">Inicio</a>
+                <a class="nav-link" th:href="@{/vuelos}">Vuelos</a>
+                <a class="nav-link" th:href="@{/destinos}">Destinos</a>
+                <a class="nav-link" th:href="@{/cotizacion}">Cotizar</a>
+
+                <div sec:authorize="isAnonymous()" class="navbar-mobile-actions">
+                    <a th:href="@{/auth/login}" class="nav-link">
+                        Iniciar sesion
+                    </a>
+                    <a th:href="@{/auth/registro}" class="btn-nav-primary">
+                        Registrarse
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</body>
+
+</html>

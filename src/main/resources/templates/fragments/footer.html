@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <footer th:fragment="footer" class="footer-fly">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <i class="bi bi-airplane-fill me-2" style="color:var(--lime);"></i>Fly74
+                    </div>
+                    <p style="color:rgba(242,232,207,.5);font-size:.9rem;
+                           line-height:1.7;max-width:280px;">
+                        Vuelos charter privados en Costa Rica.
+                        Seguridad, comodidad y libertad para llegar
+                        a donde quieras.
+                    </p>
+                </div>
+
+                <div class="col-lg-2 col-md-3 col-6">
+                    <p style="color:var(--lime);font-weight:700;
+                           font-size:.8rem;letter-spacing:.1em;
+                           text-transform:uppercase;margin-bottom:1rem;">
+                        Navegación
+                    </p>
+                    <a th:href="@{/}" class="footer-link">Inicio</a>
+                    <a th:href="@{/vuelos}" class="footer-link">Vuelos</a>
+                    <a th:href="@{/destinos}" class="footer-link">Destinos</a>
+                    <a th:href="@{/cotizacion}" class="footer-link">Cotizar</a>
+                </div>
+
+                <div class="col-lg-2 col-md-3 col-6">
+                    <p style="color:var(--lime);font-weight:700;
+                           font-size:.8rem;letter-spacing:.1em;
+                           text-transform:uppercase;margin-bottom:1rem;">
+                        Cuenta
+                    </p>
+                    <a th:href="@{/auth/login}" class="footer-link">
+                        Iniciar sesión
+                    </a>
+                    <a th:href="@{/auth/registro}" class="footer-link">
+                        Registrarse
+                    </a>
+                    <a th:href="@{/perfil}" class="footer-link">Mi perfil</a>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <p style="color:var(--lime);font-weight:700;
+                           font-size:.8rem;letter-spacing:.1em;
+                           text-transform:uppercase;margin-bottom:1rem;">
+                        Contacto
+                    </p>
+                    <div class="footer-contact">
+                        <i class="bi bi-envelope-fill"></i>
+                        info@fly74.com
+                    </div>
+                    <div class="footer-contact">
+                        <i class="bi bi-telephone-fill"></i>
+                        +506 2232-2525
+                    </div>
+                    <div class="footer-contact">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Aeropuerto Internacional Tobías Bolaños, Costa Rica
+                    </div>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <p class="footer-copy">
+                © 2024 Fly74 · Todos los derechos reservados ·
+                Costa Rica ✈️
+            </p>
+        </div>
+    </footer>
+</body>
+
+<!-- Script de scroll reveal — agrégalo en cada página -->
+<script>
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal')
+        .forEach(el => revealObserver.observe(el));
+</script>
+
+</html>

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Dashboard')}"></head>
+<!-- Chart.js desde CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<body class="admin-shell">
+
+    <div class="admin-layout">
+        <div th:replace="~{fragments/sidebar-admin :: sidebar}"></div>
+
+        <main class="admin-main">
+
+            <!-- Header -->
+            <div class="admin-page-header">
+                <div>
+                    <div class="section-label">Panel de control</div>
+                    <h3 class="admin-page-title">Dashboard</h3>
+                </div>
+            </div>
+
+            <!-- Alertas -->
+            <div th:if="${exito}" class="alert-fly-success mb-4">
+                <i class="bi bi-check-circle-fill"></i>
+                <span th:text="${exito}"></span>
+            </div>
+
+            <!-- ══ STATS PRINCIPALES ══════════════════════════ -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <a th:href="@{/admin/usuarios}" class="stat-card" style="color:inherit;text-decoration:none;">
+                        <div class="stat-icon green">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" th:text="${totalUsuarios}">0</div>
+                            <div class="stat-label">Usuarios</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a th:href="@{/admin/vuelos}" class="stat-card" style="color:inherit;text-decoration:none;">
+                        <div class="stat-icon sage">
+                            <i class="bi bi-airplane-fill"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" th:text="${vuelosDisponibles}">0</div>
+                            <div class="stat-label">Vuelos disponibles</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a th:href="@{/admin/reservas}" class="stat-card" style="color:inherit;text-decoration:none;">
+                        <div class="stat-icon lime">
+                            <i class="bi bi-calendar-check-fill"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" th:text="${totalReservas}">0</div>
+                            <div class="stat-label">Reservas totales</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a th:href="@{/admin/cotizaciones}" class="stat-card" style="color:inherit;text-decoration:none;">
+                        <div class="stat-icon brick">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" th:text="${cotizacionesPendientes}">0</div>
+                            <div class="stat-label">Cotizaciones pendientes</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ══ STATS FINANCIERAS ══════════════════════════ -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-xl-4">
+                    <div style="background:linear-gradient(135deg,
+                            var(--hunter),var(--sage));
+                            border-radius:var(--radius-lg);
+                            padding:1.8rem;
+                            position:relative;overflow:hidden;">
+                        <div style="position:absolute;top:-20px;right:-20px;
+                                font-size:7rem;color:rgba(255,255,255,.06);">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+                        <div style="font-size:.78rem;color:rgba(242,232,207,.65);
+                                text-transform:uppercase;
+                                letter-spacing:.1em;margin-bottom:.4rem;">
+                            Total recaudado
+                        </div>
+                        <div style="font-family:var(--font-display);
+                                font-size:2.2rem;font-weight:900;
+                                color:var(--lime);line-height:1;">
+                            $<span th:text="${#numbers.formatDecimal(
+                            totalRecaudado, 1, 2)}">0.00</span>
+                        </div>
+                        <div style="font-size:.8rem;color:rgba(242,232,207,.5);
+                                margin-top:.3rem;">
+                            Pagos aprobados
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-xl-4">
+                    <div class="stat-card h-100">
+                        <div class="stat-icon sage">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" th:text="${pagosAprobados}">0</div>
+                            <div class="stat-label">Pagos aprobados</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-xl-4">
+                    <div class="stat-card h-100">
+                        <div class="stat-icon brick">
+                            <i class="bi bi-x-circle-fill"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" th:text="${pagosRechazados}">0</div>
+                            <div class="stat-label">Pagos rechazados</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ ACCIONES RÁPIDAS ═══════════════════════════ -->
+            <div class="dashboard-section">
+                <div style="font-family:var(--font-display);font-size:1rem;
+                        font-weight:700;color:var(--hunter);
+                        margin-bottom:1rem;">
+                    Acciones rápidas
+                </div>
+                <div class="dashboard-actions">
+                    <a th:href="@{/admin/vuelos/nuevo}" class="btn-primary-fly">
+                        <i class="bi bi-plus-lg"></i>Nuevo vuelo
+                    </a>
+                    <a th:href="@{/admin/aeropuertos/nuevo}" class="btn-hunter">
+                        <i class="bi bi-plus-lg"></i>Aeropuerto
+                    </a>
+                    <a th:href="@{/admin/pilotos/nuevo}" class="btn-hunter">
+                        <i class="bi bi-plus-lg"></i>Piloto
+                    </a>
+                    <a th:href="@{/admin/aeronaves/nuevo}" class="btn-hunter">
+                        <i class="bi bi-plus-lg"></i>Aeronave
+                    </a>
+                </div>
+            </div>
+
+            <!-- ══ GRÁFICAS ROW 1 ════════════════════════════ -->
+            <div class="row g-3 mb-4">
+
+                <!-- Ingresos por mes -->
+                <div class="col-lg-8">
+                    <div class="card-fly dashboard-chart-card">
+                        <div style="display:flex;
+                                justify-content:space-between;
+                                align-items:center;
+                                margin-bottom:1.2rem;">
+                            <div>
+                                <div style="font-family:var(--font-display);
+                                        font-weight:700;color:var(--hunter);
+                                        font-size:1rem;">
+                                    <i class="bi bi-graph-up me-2" style="color:var(--lime);"></i>
+                                    Ingresos últimos 6 meses
+                                </div>
+                                <div style="font-size:.78rem;color:var(--gray);
+                                        margin-top:.2rem;">
+                                    Solo pagos aprobados en USD
+                                </div>
+                            </div>
+                            <a th:href="@{/admin/pagos}" class="btn-hunter"
+                                style="padding:.4rem .9rem;font-size:.8rem;">
+                                Ver pagos
+                            </a>
+                        </div>
+                        <div class="dashboard-chart-box">
+                            <canvas id="chartIngresos"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reservas por estado (donut) -->
+                <div class="col-lg-4">
+                    <div class="card-fly dashboard-chart-card">
+                        <div style="font-family:var(--font-display);
+                                font-weight:700;color:var(--hunter);
+                                font-size:1rem;margin-bottom:1.2rem;">
+                            <i class="bi bi-pie-chart-fill me-2" style="color:var(--lime);"></i>
+                            Reservas por estado
+                        </div>
+                        <div class="dashboard-chart-box donut">
+                            <canvas id="chartEstadosReserva"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ GRÁFICAS ROW 2 ════════════════════════════ -->
+            <div class="row g-3 mb-4">
+
+                <!-- Reservas por mes -->
+                <div class="col-md-6">
+                    <div class="card-fly dashboard-chart-card">
+                        <div style="font-family:var(--font-display);
+                                font-weight:700;color:var(--hunter);
+                                font-size:1rem;margin-bottom:1.2rem;">
+                            <i class="bi bi-bar-chart-fill me-2" style="color:var(--lime);"></i>
+                            Reservas por mes
+                        </div>
+                        <div class="dashboard-chart-box sm">
+                            <canvas id="chartReservasMes"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destinos más solicitados -->
+                <div class="col-md-6">
+                    <div class="card-fly dashboard-chart-card">
+                        <div style="font-family:var(--font-display);
+                                font-weight:700;color:var(--hunter);
+                                font-size:1rem;margin-bottom:1.2rem;">
+                            <i class="bi bi-geo-alt-fill me-2" style="color:var(--lime);"></i>
+                            Top 5 destinos
+                        </div>
+                        <div class="dashboard-chart-box sm">
+                            <canvas id="chartDestinos"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ GRÁFICA ROW 3: Métodos de pago ══════════ -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-5">
+                    <div class="card-fly dashboard-chart-card">
+                        <div style="font-family:var(--font-display);
+                                font-weight:700;color:var(--hunter);
+                                font-size:1rem;margin-bottom:1.2rem;">
+                            <i class="bi bi-credit-card-fill me-2" style="color:var(--lime);"></i>
+                            Métodos de pago
+                        </div>
+                        <div class="dashboard-chart-box donut">
+                            <canvas id="chartMetodosPago"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats de usuarios -->
+                <div class="col-md-7">
+                    <div class="card-fly dashboard-chart-card">
+                        <div style="font-family:var(--font-display);
+                                font-weight:700;color:var(--hunter);
+                                font-size:1rem;margin-bottom:1.5rem;">
+                            <i class="bi bi-people-fill me-2" style="color:var(--lime);"></i>
+                            Distribución de usuarios por rol
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-4 text-center">
+                                <div style="background:rgba(56,102,65,.08);
+                                        border-radius:var(--radius-lg);
+                                        padding:1.2rem .8rem;">
+                                    <div style="font-family:var(--font-display);
+                                            font-size:2rem;font-weight:900;
+                                            color:var(--hunter);" th:text="${statsGenerales.totalClientes}">
+                                        0
+                                    </div>
+                                    <div style="font-size:.75rem;color:var(--gray);">
+                                        Clientes
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div style="background:rgba(167,201,87,.1);
+                                        border-radius:var(--radius-lg);
+                                        padding:1.2rem .8rem;">
+                                    <div style="font-family:var(--font-display);
+                                            font-size:2rem;font-weight:900;
+                                            color:#5a7a20;" th:text="${statsGenerales.totalPilotos}">
+                                        0
+                                    </div>
+                                    <div style="font-size:.75rem;color:var(--gray);">
+                                        Pilotos
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div style="background:rgba(188,71,73,.08);
+                                        border-radius:var(--radius-lg);
+                                        padding:1.2rem .8rem;">
+                                    <div style="font-family:var(--font-display);
+                                            font-size:2rem;font-weight:900;
+                                            color:var(--brick);" th:text="${statsGenerales.totalAdmins}">
+                                        0
+                                    </div>
+                                    <div style="font-size:.75rem;color:var(--gray);">
+                                        Admins
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vuelos por estado -->
+                        <div style="margin-top:1.5rem;padding-top:1.2rem;
+                                border-top:1px solid rgba(56,102,65,.08);">
+                            <div style="font-size:.82rem;font-weight:700;
+                                    color:var(--hunter);margin-bottom:.8rem;">
+                                Vuelos por estado
+                            </div>
+                            <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+                                <div style="flex:1;background:rgba(56,102,65,.06);
+                                        border-radius:8px;padding:.7rem;
+                                        text-align:center;min-width:80px;">
+                                    <div style="font-weight:700;
+                                            color:var(--hunter);font-size:1.2rem;"
+                                        th:text="${statsGenerales.vuelosDisponibles}">
+                                    </div>
+                                    <div style="font-size:.7rem;color:var(--gray);">
+                                        Disponibles
+                                    </div>
+                                </div>
+                                <div style="flex:1;background:rgba(167,201,87,.08);
+                                        border-radius:8px;padding:.7rem;
+                                        text-align:center;min-width:80px;">
+                                    <div style="font-weight:700;
+                                            color:#5a7a20;font-size:1.2rem;"
+                                        th:text="${statsGenerales.vuelosReservados}">
+                                    </div>
+                                    <div style="font-size:.7rem;color:var(--gray);">
+                                        Reservados
+                                    </div>
+                                </div>
+                                <div style="flex:1;background:rgba(56,102,65,.06);
+                                        border-radius:8px;padding:.7rem;
+                                        text-align:center;min-width:80px;">
+                                    <div style="font-weight:700;
+                                            color:var(--hunter);font-size:1.2rem;"
+                                        th:text="${statsGenerales.vuelosCompletados}">
+                                    </div>
+                                    <div style="font-size:.7rem;color:var(--gray);">
+                                        Completados
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ TABLAS ═════════════════════════════════════ -->
+            <div class="row g-4">
+
+                <!-- Cotizaciones pendientes -->
+                <div class="col-12">
+                    <div class="table-fly">
+                        <div style="padding:1.2rem 1.5rem;
+                                display:flex;justify-content:space-between;
+                                align-items:center;
+                                border-bottom:1px solid rgba(56,102,65,.08);">
+                            <div style="font-family:var(--font-display);
+                                    font-weight:700;color:var(--hunter);">
+                                <i class="bi bi-envelope me-2" style="color:var(--lime);"></i>
+                                Cotizaciones pendientes
+                            </div>
+                            <a th:href="@{/admin/cotizaciones}" class="btn-hunter"
+                                style="padding:.4rem .9rem;font-size:.82rem;">
+                                Ver todas
+                            </a>
+                        </div>
+                        <div th:if="${#lists.isEmpty(ultimasCotizaciones)}" style="padding:2.5rem;text-align:center;
+                                color:var(--gray);">
+                            <i class="bi bi-inbox" style="font-size:2rem;color:rgba(56,102,65,.2);
+                                  display:block;margin-bottom:.8rem;"></i>
+                            No hay cotizaciones pendientes.
+                        </div>
+                        <table th:unless="${#lists.isEmpty(ultimasCotizaciones)}"
+                            style="width:100%;border-collapse:collapse;">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Solicitante</th>
+                                    <th>Destino</th>
+                                    <th>Tipo</th>
+                                    <th>Fecha</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="c : ${ultimasCotizaciones}">
+                                    <td style="padding:.85rem 1rem;
+                                           color:var(--gray);font-size:.85rem;" th:text="${c.id}">
+                                    </td>
+                                    <td style="padding:.85rem 1rem;">
+                                        <div style="font-weight:600;" th:text="${c.nombreSolicitante
+                                                 + ' ' + c.apellidosSolicitante}">
+                                        </div>
+                                        <div style="font-size:.78rem;
+                                                color:var(--gray);" th:text="${c.emailSolicitante}">
+                                        </div>
+                                    </td>
+                                    <td style="padding:.85rem 1rem;" th:text="${c.destinoDeseado}">
+                                    </td>
+                                    <td style="padding:.85rem 1rem;
+                                           font-size:.82rem;color:var(--gray);" th:text="${c.tipoVuelo}">
+                                    </td>
+                                    <td style="padding:.85rem 1rem;
+                                           font-size:.82rem;color:var(--gray);" th:text="${#temporals.format(
+                                        c.fechaSolicitud, 'dd/MM/yyyy')}">
+                                    </td>
+                                    <td style="padding:.85rem 1rem;">
+                                        <a th:href="@{/admin/cotizaciones/{id}
+                                               (id=${c.id})}" class="btn-primary-fly" style="padding:.35rem .9rem;
+                                              font-size:.8rem;">
+                                            <i class="bi bi-reply"></i>
+                                            Responder
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Últimos pagos -->
+                <div class="col-12">
+                    <div class="table-fly">
+                        <div style="padding:1.2rem 1.5rem;
+                                display:flex;justify-content:space-between;
+                                align-items:center;
+                                border-bottom:1px solid rgba(56,102,65,.08);">
+                            <div style="font-family:var(--font-display);
+                                    font-weight:700;color:var(--hunter);">
+                                <i class="bi bi-credit-card me-2" style="color:var(--lime);"></i>
+                                Últimos pagos aprobados
+                            </div>
+                            <a th:href="@{/admin/pagos}" class="btn-hunter"
+                                style="padding:.4rem .9rem;font-size:.82rem;">
+                                Ver todos
+                            </a>
+                        </div>
+                        <div th:if="${#lists.isEmpty(ultimosPagos)}" style="padding:2.5rem;text-align:center;
+                                color:var(--gray);">
+                            <i class="bi bi-credit-card" style="font-size:2rem;color:rgba(56,102,65,.2);
+                                  display:block;margin-bottom:.8rem;"></i>
+                            No hay pagos registrados aún.
+                        </div>
+                        <table th:unless="${#lists.isEmpty(ultimosPagos)}" style="width:100%;border-collapse:collapse;">
+                            <thead>
+                                <tr>
+                                    <th>Referencia</th>
+                                    <th>Cliente</th>
+                                    <th>Ruta</th>
+                                    <th>Método</th>
+                                    <th>Monto</th>
+                                    <th>Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="p : ${ultimosPagos}">
+                                    <td style="padding:.85rem 1rem;">
+                                        <a th:href="@{/admin/pagos/{id}(id=${p.id})}" style="font-family:monospace;
+                                              font-size:.82rem;
+                                              color:var(--hunter);
+                                              font-weight:700;
+                                              text-decoration:none;" th:text="${p.referencia}">
+                                        </a>
+                                    </td>
+                                    <td style="padding:.85rem 1rem;
+                                           font-weight:600;font-size:.9rem;" th:text="${p.reserva.cliente.nombre
+                                            + ' ' + p.reserva.cliente.apellidos}">
+                                    </td>
+                                    <td style="padding:.85rem 1rem;font-weight:600;">
+                                        <span style="font-family:var(--font-display);" th:text="${p.reserva.vuelo.origen
+                                                    .codigoIATA}">
+                                        </span>
+                                        <i class="bi bi-airplane-fill mx-1" style="color:var(--lime);font-size:.75rem;">
+                                        </i>
+                                        <span style="font-family:var(--font-display);" th:text="${p.reserva.vuelo.destino
+                                                    .codigoIATA}">
+                                        </span>
+                                    </td>
+                                    <td style="padding:.85rem 1rem;
+                                           font-size:.82rem;color:var(--gray);" th:text="${p.metodoPago.name()
+                                            .replace('_', ' ')}">
+                                    </td>
+                                    <td style="padding:.85rem 1rem;">
+                                        <span style="font-family:var(--font-display);
+                                                 font-weight:900;
+                                                 color:var(--hunter);" th:text="'$' + ${#numbers.formatDecimal(
+                                              p.monto, 1, 2)}">
+                                        </span>
+                                    </td>
+                                    <td style="padding:.85rem 1rem;
+                                           font-size:.82rem;color:var(--gray);" th:text="${p.fechaPago != null}
+                                        ? ${#temporals.format(p.fechaPago,
+                                          'dd/MM/yyyy HH:mm')} : '—'">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ══ CHART.JS ═══════════════════════════════════════════════ -->
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+
+        // Datos del servidor (JSON strings)
+        const mesesLabels = /*[[${mesesLabels}]]*/ [];
+        const mesesIngresos = /*[[${mesesIngresos}]]*/ [];
+        const reservasMesLabels = /*[[${reservasMesLabels}]]*/ [];
+        const reservasMesValores = /*[[${reservasMesValores}]]*/ [];
+        const destinosLabels = /*[[${destinosLabels}]]*/ [];
+        const destinosValores = /*[[${destinosValores}]]*/ [];
+        const estadosLabels = /*[[${estadosReservaLabels}]]*/ [];
+        const estadosValores = /*[[${estadosReservaValores}]]*/ [];
+        const metodosPagoLabels = /*[[${metodosPagoLabels}]]*/ [];
+        const metodosPagoValores = /*[[${metodosPagoValores}]]*/ [];
+
+        // Paleta corporativa
+        const HUNTER = '#386641';
+        const SAGE = '#6a994e';
+        const LIME = '#a7c957';
+        const CREAM = '#f2e8cf';
+        const BRICK = '#bc4749';
+        const DARK = '#1a2e1b';
+
+        // Opciones comunes
+        const baseFont = { family: "'DM Sans', sans-serif", size: 12 };
+
+        Chart.defaults.font = baseFont;
+        Chart.defaults.color = '#6c757d';
+
+        // ── 1. Ingresos por mes (Line chart) ──────────────────────
+        new Chart(document.getElementById('chartIngresos'), {
+            type: 'line',
+            data: {
+                labels: mesesLabels,
+                datasets: [{
+                    label: 'Ingresos (USD)',
+                    data: mesesIngresos,
+                    borderColor: LIME,
+                    backgroundColor: 'rgba(167,201,87,.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: HUNTER,
+                    pointBorderColor: LIME,
+                    pointRadius: 6,
+                    pointHoverRadius: 9,
+                    tension: 0.4,
+                    fill: true,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ' $' + ctx.parsed.y.toFixed(2)
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(56,102,65,.07)' },
+                        ticks: {
+                            callback: v => '$' + v.toLocaleString()
+                        }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // ── 2. Estados de reservas (Doughnut) ─────────────────────
+        new Chart(document.getElementById('chartEstadosReserva'), {
+            type: 'doughnut',
+            data: {
+                labels: estadosLabels,
+                datasets: [{
+                    data: estadosValores,
+                    backgroundColor: [LIME, HUNTER, BRICK, SAGE],
+                    borderWidth: 0,
+                    hoverOffset: 8,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 16, boxWidth: 12, boxHeight: 12 }
+                    }
+                }
+            }
+        });
+
+        // ── 3. Reservas por mes (Bar chart) ───────────────────────
+        new Chart(document.getElementById('chartReservasMes'), {
+            type: 'bar',
+            data: {
+                labels: reservasMesLabels,
+                datasets: [{
+                    label: 'Reservas',
+                    data: reservasMesValores,
+                    backgroundColor: HUNTER,
+                    borderRadius: 8,
+                    borderSkipped: false,
+                    hoverBackgroundColor: LIME,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(56,102,65,.07)' },
+                        ticks: { stepSize: 1 }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // ── 4. Top destinos (Horizontal bar) ──────────────────────
+        new Chart(document.getElementById('chartDestinos'), {
+            type: 'bar',
+            data: {
+                labels: destinosLabels,
+                datasets: [{
+                    label: 'Vuelos',
+                    data: destinosValores,
+                    backgroundColor: [LIME, SAGE, HUNTER,
+                        'rgba(56,102,65,.5)', 'rgba(167,201,87,.4)'],
+                    borderRadius: 6,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(56,102,65,.07)' },
+                        ticks: { stepSize: 1 }
+                    },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+
+        // ── 5. Métodos de pago (Pie chart) ────────────────────────
+        new Chart(document.getElementById('chartMetodosPago'), {
+            type: 'pie',
+            data: {
+                labels: metodosPagoLabels,
+                datasets: [{
+                    data: metodosPagoValores,
+                    backgroundColor: [HUNTER, SAGE, LIME],
+                    borderWidth: 2,
+                    borderColor: '#f8f4ea',
+                    hoverOffset: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 14, boxWidth: 12, boxHeight: 12 }
+                    }
+                }
+            }
+        });
+
+        /*]]>*/
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

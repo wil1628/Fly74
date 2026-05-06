@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Destino')}"></head>
+
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <main>
+
+        <!-- HERO DETALLE -->
+        <section class="hero" style="min-height:55vh;">
+            <div class="container position-relative" style="z-index:1;">
+                <div class="row align-items-center" style="min-height:55vh;">
+                    <div class="col-lg-7 py-5">
+
+                        <a th:href="@{/destinos}" class="btn-outline-fly mb-4 d-inline-flex">
+                            <i class="bi bi-arrow-left"></i>
+                            Volver a destinos
+                        </a>
+
+                        <div class="hero-badge animate-fade-up">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            Destino
+                        </div>
+
+                        <h1 class="hero-title animate-fade-up delay-1" th:text="${aeropuerto.nombre}"></h1>
+
+                        <p class="hero-subtitle animate-fade-up delay-2">
+                            <i class="bi bi-map me-2"></i>
+                            <span th:text="${aeropuerto.provincia}"></span>
+                        </p>
+
+                        <div class="d-flex gap-2 flex-wrap animate-fade-up delay-3">
+                            <span class="badge bg-dark fs-6" th:if="${aeropuerto.codigoIATA}"
+                                style="letter-spacing:.08em;" th:text="${aeropuerto.codigoIATA}">
+                            </span>
+
+                            <span class="badge fs-6" style="background:var(--lime); color:#000;"
+                                th:text="${aeropuerto.tipo}">
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-plane">
+                <i class="bi bi-airplane-fill"></i>
+            </div>
+        </section>
+
+        <!-- CONTENIDO -->
+        <section class="container py-5" style="margin-top:-4rem; position:relative; z-index:2;">
+
+            <div class="row g-4 align-items-stretch">
+
+                <!-- IMAGEN -->
+                <div class="col-lg-6 reveal">
+                    <div class="card-fly overflow-hidden h-100" style="min-height:350px;">
+
+                        <img th:if="${aeropuerto.foto}" th:src="@{${aeropuerto.foto}}" class="w-100 h-100"
+                            style="object-fit:cover; min-height:350px; display:block;" th:alt="${aeropuerto.nombre}">
+
+                        <div th:unless="${aeropuerto.foto}"
+                            class="d-flex align-items-center justify-content-center h-100" style="min-height:350px;
+                                    background:linear-gradient(135deg,var(--hunter),var(--sage));">
+                            <div class="text-center text-white" style="opacity:.7;">
+                                <i class="bi bi-geo-alt"
+                                    style="font-size:64px; display:block; margin-bottom:.5rem;"></i>
+                                <span style="font-family:var(--font-display); font-size:1.1rem;"
+                                    th:text="${aeropuerto.nombre}">
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- INFO -->
+                <div class="col-lg-6 reveal delay-1">
+
+                    <div class="card-fly p-4 p-lg-5 h-100 d-flex flex-column">
+
+                        <h4 style="font-family:var(--font-display);
+                                   color:var(--dark);
+                                   margin-bottom:1.5rem;
+                                   font-size:1.4rem;">
+                            Información del destino
+                        </h4>
+
+                        <p th:if="${aeropuerto.descripcion}" class="text-muted"
+                            style="line-height:1.75; font-size:.95rem;" th:text="${aeropuerto.descripcion}">
+                        </p>
+
+                        <!-- DATOS -->
+                        <div class="mt-3 d-flex flex-column gap-2">
+
+                            <div class="d-flex align-items-center" style="padding:.75rem 1rem;
+                                        border-radius:.75rem;
+                                        background:rgba(0,0,0,.03);">
+                                <i class="bi bi-geo me-3" style="color:var(--sage); font-size:1.1rem;"></i>
+                                <div>
+                                    <div style="font-size:.7rem; text-transform:uppercase;
+                                                letter-spacing:.06em; color:#999; margin-bottom:.1rem;">
+                                        Provincia
+                                    </div>
+                                    <strong style="color:var(--dark); font-size:.9rem;"
+                                        th:text="${aeropuerto.provincia}">
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center" style="padding:.75rem 1rem;
+                                        border-radius:.75rem;
+                                        background:rgba(0,0,0,.03);">
+                                <i class="bi bi-airplane me-3" style="color:var(--sage); font-size:1.1rem;"></i>
+                                <div>
+                                    <div style="font-size:.7rem; text-transform:uppercase;
+                                                letter-spacing:.06em; color:#999; margin-bottom:.1rem;">
+                                        Tipo de aeropuerto
+                                    </div>
+                                    <strong style="color:var(--dark); font-size:.9rem;" th:text="${aeropuerto.tipo}">
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div th:if="${aeropuerto.codigoIATA}" class="d-flex align-items-center" style="padding:.75rem 1rem;
+                                        border-radius:.75rem;
+                                        background:rgba(0,0,0,.03);">
+                                <i class="bi bi-upc me-3" style="color:var(--sage); font-size:1.1rem;"></i>
+                                <div>
+                                    <div style="font-size:.7rem; text-transform:uppercase;
+                                                letter-spacing:.06em; color:#999; margin-bottom:.1rem;">
+                                        Código IATA
+                                    </div>
+                                    <strong style="color:var(--dark); font-size:.9rem; letter-spacing:.1em;"
+                                        th:text="${aeropuerto.codigoIATA}">
+                                    </strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- BOTÓN -->
+                        <div class="mt-auto pt-4">
+                            <a th:href="@{/vuelos/buscar(destinoId=${aeropuerto.id})}" class="btn-primary-fly w-100"
+                                style="justify-content:center; font-size:1rem; padding:.85rem;">
+                                <i class="bi bi-search"></i>
+                                Ver vuelos disponibles
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+
+</html>

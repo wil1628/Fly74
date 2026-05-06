@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Nueva contraseña')}"></head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <div class="auth-logo">
+                <div class="logo-icon">
+                    <i class="bi bi-lock-fill"></i>
+                </div>
+                <h2>Nueva contraseña</h2>
+                <p>Elige una contraseña segura de al menos 8 caracteres</p>
+            </div>
+
+            <div th:if="${error}" class="alert-fly-error mb-4">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span th:text="${error}"></span>
+            </div>
+
+            <form th:action="@{/auth/reset-password}" method="post" id="resetForm">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <input type="hidden" name="token" th:value="${token}">
+
+                <!-- Nueva contraseña -->
+                <div class="input-fly-group mb-3">
+                    <i class="bi bi-lock input-icon"></i>
+                    <input type="password" name="password" id="passInput" class="form-control-fly" style="padding-left:2.8rem;
+                              padding-right:3rem;" placeholder="Nueva contraseña (mín. 8 caracteres)" required
+                        minlength="8">
+                    <button type="button" onclick="togglePass('passInput','eyePass')" style="position:absolute;right:.8rem;
+                               top:50%;transform:translateY(-50%);
+                               background:none;border:none;
+                               color:var(--sage);cursor:pointer;">
+                        <i class="bi bi-eye" id="eyePass"></i>
+                    </button>
+                </div>
+
+                <!-- Confirmar contraseña -->
+                <div class="input-fly-group">
+                    <i class="bi bi-lock-fill input-icon"></i>
+                    <input type="password" name="confirmPassword" id="confirmInput" class="form-control-fly" style="padding-left:2.8rem;
+                              padding-right:3rem;" placeholder="Confirmar nueva contraseña" required minlength="8">
+                    <button type="button" onclick="togglePass('confirmInput','eyeConfirm')" style="position:absolute;right:.8rem;
+                               top:50%;transform:translateY(-50%);
+                               background:none;border:none;
+                               color:var(--sage);cursor:pointer;">
+                        <i class="bi bi-eye" id="eyeConfirm"></i>
+                    </button>
+                </div>
+
+                <!-- Indicador de fuerza -->
+                <div id="strengthBar" style="height:4px;border-radius:2px;
+                        background:#eee;margin:.8rem 0;
+                        overflow:hidden;">
+                    <div id="strengthFill" style="height:100%;width:0%;
+                            transition:all .3s ease;
+                            border-radius:2px;">
+                    </div>
+                </div>
+                <div id="strengthText" style="font-size:.75rem;color:var(--gray);
+                        margin-bottom:1rem;">
+                </div>
+
+                <button type="submit" class="btn-primary-fly w-100 justify-content-center" style="padding:.85rem;">
+                    <i class="bi bi-check-circle"></i>
+                    Guardar nueva contraseña
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function togglePass(inputId, iconId) {
+            const inp = document.getElementById(inputId);
+            const ico = document.getElementById(iconId);
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                ico.className = 'bi bi-eye-slash';
+            } else {
+                inp.type = 'password';
+                ico.className = 'bi bi-eye';
+            }
+        }
+
+        // Indicador de fuerza de contraseña
+        document.getElementById('passInput')
+            .addEventListener('input', function () {
+                const v = this.value;
+                const fill = document.getElementById('strengthFill');
+                const text = document.getElementById('strengthText');
+                let score = 0;
+                if (v.length >= 8) score++;
+                if (v.length >= 12) score++;
+                if (/[A-Z]/.test(v)) score++;
+                if (/[0-9]/.test(v)) score++;
+                if (/[^A-Za-z0-9]/.test(v)) score++;
+
+                const levels = [
+                    { w: '20%', c: '#bc4749', t: 'Muy débil' },
+                    { w: '40%', c: '#e67e22', t: 'Débil' },
+                    { w: '60%', c: '#f1c40f', t: 'Regular' },
+                    { w: '80%', c: '#a7c957', t: 'Fuerte' },
+                    { w: '100%', c: '#386641', t: 'Muy fuerte ✓' },
+                ];
+                const lvl = levels[Math.min(score - 1, 4)] || levels[0];
+                if (v.length === 0) { fill.style.width = '0'; text.textContent = ''; return; }
+                fill.style.width = lvl.w;
+                fill.style.background = lvl.c;
+                text.textContent = lvl.t;
+                text.style.color = lvl.c;
+            });
+    </script>
+</body>
+
+</html>

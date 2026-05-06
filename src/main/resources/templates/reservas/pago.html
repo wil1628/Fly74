@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Pago')}"></head>
+
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <main>
+        <section style="background:linear-gradient(135deg,
+                    var(--dark),var(--hunter));padding:3rem 0;">
+            <div class="container">
+                <h2 style="font-family:var(--font-display);
+                        color:var(--cream);margin:0;">
+                    Información de pago
+                </h2>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <div class="row g-4 justify-content-center">
+
+                <!-- Formulario -->
+                <div class="col-lg-7">
+
+                    <!-- Tarjeta visual simulada -->
+                    <div class="payment-card mb-4">
+                        <div style="display:flex;justify-content:space-between;
+                                align-items:center;">
+                            <span style="font-size:.85rem;
+                                     color:rgba(242,232,207,.7);">
+                                Pago simulado
+                            </span>
+                            <div style="display:flex;gap:.5rem;">
+                                <div style="width:28px;height:18px;
+                                        background:var(--lime);
+                                        border-radius:3px;opacity:.8;">
+                                </div>
+                                <div style="width:28px;height:18px;
+                                        background:var(--brick);
+                                        border-radius:3px;opacity:.7;
+                                        margin-left:-10px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-number" id="cardDisplay">
+                            •••• •••• •••• ••••
+                        </div>
+                        <div style="display:flex;
+                                justify-content:space-between;
+                                font-size:.82rem;
+                                color:rgba(242,232,207,.7);">
+                            <span id="nameDisplay">NOMBRE APELLIDO</span>
+                            <span id="expDisplay">MM/AA</span>
+                        </div>
+                    </div>
+
+                    <div class="alert-fly-info mb-4">
+                        <i class="bi bi-shield-check"></i>
+                        <span>
+                            <strong>Pago simulado.</strong>
+                            Cualquier número funciona.
+                            Termina en <strong>0000</strong>
+                            para simular rechazo.
+                        </span>
+                    </div>
+
+                    <div class="form-card">
+                        <form th:action="@{/reservas/pago/{id}/procesar
+                                     (id=${reserva.id})}" method="post" id="formPago">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                            <!-- Método pago -->
+                            <div class="mb-4">
+                                <label class="form-label-fly mb-2">
+                                    Método de pago
+                                </label>
+                                <div style="display:flex;gap:1rem;
+                                        flex-wrap:wrap;">
+                                    <label th:each="metodo : ${metodosPago}" style="display:flex;
+                                              align-items:center;gap:.5rem;
+                                              padding:.65rem 1rem;
+                                              border:1.5px solid
+                                              rgba(56,102,65,.2);
+                                              border-radius:var(--radius);
+                                              cursor:pointer;
+                                              font-size:.88rem;
+                                              transition:var(--transition);">
+                                        <input type="radio" name="metodoPago" th:value="${metodo}"
+                                            style="accent-color:var(--hunter);" th:checked="${metodo.name()
+                                               == 'TARJETA_CREDITO'}">
+                                        <span th:text="${metodo.name()
+                                                    .replace('_', ' ')}">
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Número tarjeta -->
+                            <div class="mb-3">
+                                <label class="form-label-fly">
+                                    Número de tarjeta
+                                </label>
+                                <input type="text" name="numeroTarjeta" id="cardNumber" class="form-control-fly"
+                                    placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+
+                            <!-- Nombre -->
+                            <div class="mb-3">
+                                <label class="form-label-fly">
+                                    Nombre en la tarjeta
+                                </label>
+                                <input type="text" name="nombreTarjeta" id="cardName" class="form-control-fly"
+                                    placeholder="JUAN PEREZ" style="text-transform:uppercase;" required>
+                            </div>
+
+                            <!-- Vencimiento y CVV -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-6">
+                                    <label class="form-label-fly">
+                                        Vencimiento
+                                    </label>
+                                    <input type="text" name="vencimiento" id="cardExp" class="form-control-fly"
+                                        placeholder="MM/AA" maxlength="5" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label-fly">CVV</label>
+                                    <input type="password" name="cvv" class="form-control-fly" placeholder="•••"
+                                        maxlength="3" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary-fly w-100
+                                       justify-content-center" style="padding:.9rem;font-size:1rem;">
+                                <i class="bi bi-lock-fill"></i>
+                                Pagar $<span th:text="${#numbers.formatDecimal(
+                                reserva.vuelo.precioTrayecto, 1, 2)}">
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Resumen -->
+                <div class="col-lg-4">
+                    <div class="card-fly">
+                        <div style="background:linear-gradient(135deg,
+                                var(--hunter),var(--sage));
+                                padding:1.2rem 1.5rem;">
+                            <span style="color:var(--cream);font-weight:700;">
+                                Resumen del pedido
+                            </span>
+                        </div>
+                        <div style="padding:1.5rem;">
+                            <div style="font-size:.85rem;color:var(--gray);
+                                    margin-bottom:.3rem;">
+                                Vuelo charter
+                            </div>
+                            <div style="font-weight:700;font-size:1rem;
+                                    margin-bottom:.3rem;">
+                                <span th:text="${reserva.vuelo.origen.codigoIATA}">
+                                </span>
+                                <i class="bi bi-arrow-right mx-1" style="color:var(--lime);"></i>
+                                <span th:text="${reserva.vuelo.destino.codigoIATA}">
+                                </span>
+                            </div>
+                            <div style="font-size:.85rem;color:var(--gray);
+                                    margin-bottom:1.2rem;" th:text="${#temporals.format(
+                                 reserva.vuelo.fechaSalida,
+                                 'dd MMM yyyy · HH:mm')}">
+                            </div>
+                            <hr style="border-color:rgba(56,102,65,.1);">
+                            <div style="display:flex;
+                                    justify-content:space-between;
+                                    align-items:center;">
+                                <span style="font-weight:700;">Total</span>
+                                <span style="font-family:var(--font-display);
+                                         font-size:1.6rem;font-weight:900;
+                                         color:var(--hunter);">
+                                    $<span th:text="${#numbers.formatDecimal(
+                                    reserva.vuelo.precioTrayecto,
+                                    1, 2)}">
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Formato tarjeta
+        document.getElementById('cardNumber').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '').substring(0, 16);
+            e.target.value = v.replace(/(.{4})/g, '$1 ').trim();
+            document.getElementById('cardDisplay').textContent =
+                (v + '................').substring(0, 16)
+                    .replace(/(.{4})/g, '$1 ').trim()
+                    .replace(/\./g, '•');
+        });
+
+        document.getElementById('cardName').addEventListener('input', function (e) {
+            document.getElementById('nameDisplay').textContent =
+                e.target.value.toUpperCase() || 'NOMBRE APELLIDO';
+        });
+
+        document.getElementById('cardExp').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '').substring(0, 4);
+            if (v.length >= 2) v = v.substring(0, 2) + '/' + v.substring(2);
+            e.target.value = v;
+            document.getElementById('expDisplay').textContent = v || 'MM/AA';
+        });
+    </script>
+</body>
+
+</html>

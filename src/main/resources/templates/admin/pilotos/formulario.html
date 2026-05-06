@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Piloto')}"></head>
+
+<body class="admin-shell">
+    <div class="admin-layout">
+        <div th:replace="~{fragments/sidebar-admin :: sidebar}"></div>
+        <main class="admin-main">
+
+            <div class="admin-page-header">
+                <div>
+                    <a th:href="@{/admin/pilotos}" class="admin-back-link">
+                        <i class="bi bi-arrow-left"></i>Volver a pilotos
+                    </a>
+                    <div class="section-label">Tripulacion</div>
+                    <h4 class="admin-page-title">
+                        <i class="bi bi-person-badge me-2" style="color:var(--lime);"></i>
+                        <span th:text="${piloto.id == null}
+                                   ? 'Nuevo piloto' : 'Editar piloto'">
+                        </span>
+                    </h4>
+                </div>
+            </div>
+
+            <div th:if="${error}" class="alert-fly-error mb-4">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span th:text="${error}"></span>
+            </div>
+
+            <div class="admin-form-wrap">
+                <div class="form-card admin-form-card">
+                    <form th:action="@{/admin/pilotos/guardar}" method="post" th:object="${piloto}"
+                        enctype="multipart/form-data">
+
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <input type="hidden" th:field="*{id}">
+                        <input type="hidden" th:field="*{fotoPerfil}">
+
+                        <!-- ══ PASO 1: Seleccionar usuario ══════════════ -->
+                        <div class="form-section-title">
+                            <i class="bi bi-link-45deg" style="color:var(--lime);"></i>
+                            Cuenta de acceso
+                        </div>
+
+                        <div class="mb-4">
+
+                            <div th:if="${#lists.isEmpty(usuariosPiloto)}" class="alert-fly-info mb-3">
+                                <i class="bi bi-info-circle-fill"></i>
+                                <span>
+                                    No hay usuarios con rol PILOTO.
+                                    Ve a
+                                    <a th:href="@{/admin/usuarios}" style="color:var(--hunter);
+                                          font-weight:700;">
+                                        Gestión de usuarios
+                                    </a>
+                                    y cambia el rol de un usuario
+                                    a PILOTO primero.
+                                </span>
+                            </div>
+
+                            <label class="form-label-fly">
+                                Selecciona el usuario piloto
+                            </label>
+                            <select name="usuarioId" id="usuarioSelect" class="form-control-fly form-select-fly">
+                                <option value="" data-nombre="" data-apellidos="" data-email="" data-telefono="">
+                                    — Selecciona un usuario —
+                                </option>
+                                <!--
+                                Pasamos los datos del usuario como
+                                data-attributes para leerlos con JS
+                                sin necesidad de llamar al servidor.
+                            -->
+                                <option th:each="u : ${usuariosPiloto}" th:value="${u.id}" th:text="${u.nombre}
+                                            + ' ' + ${u.apellidos}
+                                            + ' · ' + ${u.email}" th:attr="
+                                        data-nombre=${u.nombre},
+                                        data-apellidos=${u.apellidos},
+                                        data-email=${u.email},
+                                        data-telefono=${u.telefono}" th:selected="${piloto.usuario != null
+                                        and piloto.usuario.id == u.id}">
+                                </option>
+                            </select>
+
+                            <div style="font-size:.78rem;color:var(--gray);
+                                    margin-top:.4rem;">
+                                Al seleccionar un usuario sus datos
+                                personales se cargarán automáticamente.
+                            </div>
+                        </div>
+
+                        <!-- ══ PASO 2: Datos personales (auto-llenado) ══ -->
+                        <div class="form-section-title">
+                            <i class="bi bi-person-fill" style="color:var(--lime);"></i>
+                            Datos personales
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label-fly">Nombre</label>
+                                <input type="text" th:field="*{nombre}" id="inputNombre" class="form-control-fly"
+                                    placeholder="Se llena al seleccionar usuario" readonly style="background:rgba(56,102,65,.04);
+                                          cursor:not-allowed;" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-fly">Apellidos</label>
+                                <input type="text" th:field="*{apellidos}" id="inputApellidos" class="form-control-fly"
+                                    placeholder="Se llena al seleccionar usuario" readonly style="background:rgba(56,102,65,.04);
+                                          cursor:not-allowed;" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-fly">Email</label>
+                                <input type="email" th:field="*{email}" id="inputEmail" class="form-control-fly"
+                                    placeholder="Se llena al seleccionar usuario" readonly style="background:rgba(56,102,65,.04);
+                                          cursor:not-allowed;" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-fly">Teléfono</label>
+                                <input type="tel" th:field="*{telefono}" id="inputTelefono" class="form-control-fly"
+                                    placeholder="Se llena al seleccionar usuario" readonly style="background:rgba(56,102,65,.04);
+                                          cursor:not-allowed;">
+                            </div>
+                        </div>
+
+                        <!-- ══ PASO 3: Datos profesionales ══════════════ -->
+                        <div class="form-section-title">
+                            <i class="bi bi-airplane-fill" style="color:var(--lime);"></i>
+                            Datos profesionales
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label-fly">Licencia</label>
+                                <select th:field="*{licencia}" class="form-control-fly
+                                           form-select-fly" required>
+                                    <option value="">Selecciona...</option>
+                                    <option th:each="l : ${licencias}" th:value="${l}" th:text="${l}">
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label-fly">Estado</label>
+                                <select th:field="*{estado}" class="form-control-fly
+                                           form-select-fly" required>
+                                    <option value="">Selecciona...</option>
+                                    <option th:each="e : ${estados}" th:value="${e}" th:text="${e}">
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label-fly">
+                                    Horas de vuelo
+                                </label>
+                                <input type="number" th:field="*{horasVuelo}" class="form-control-fly" min="0"
+                                    placeholder="0">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-fly">Biografía</label>
+                                <textarea th:field="*{biografia}" class="form-control-fly" rows="3"
+                                    placeholder="Experiencia profesional, certificaciones adicionales...">
+                            </textarea>
+                            </div>
+                        </div>
+
+                        <!-- ══ PASO 4: Foto ══════════════════════════════ -->
+                        <div class="form-section-title">
+                            <i class="bi bi-camera-fill" style="color:var(--lime);"></i>
+                            Foto de perfil
+                        </div>
+
+                        <div class="mb-4">
+                            <div th:if="${piloto.fotoPerfil}" style="margin-bottom:1rem;">
+                                <img th:src="@{${piloto.fotoPerfil}}" style="width:80px;height:80px;
+                                        border-radius:50%;
+                                        object-fit:cover;
+                                        border:3px solid var(--lime);">
+                                <div style="font-size:.78rem;
+                                        color:var(--gray);
+                                        margin-top:.4rem;">
+                                    Foto actual — sube una nueva
+                                    para reemplazar
+                                </div>
+                            </div>
+                            <input type="file" name="foto" class="form-control-fly" accept="image/*" id="fotoInput">
+                            <div id="preview" style="display:none;margin-top:.8rem;">
+                                <img id="previewImg" style="width:80px;height:80px;
+                                        border-radius:50%;
+                                        object-fit:cover;
+                                        border:3px solid var(--lime);">
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="admin-form-actions">
+                            <button type="submit" class="btn-primary-fly">
+                                <i class="bi bi-save"></i>Guardar piloto
+                            </button>
+                            <a th:href="@{/admin/pilotos}" class="btn-hunter">
+                                Cancelar
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const select = document.getElementById('usuarioSelect');
+
+        // Al cambiar el usuario seleccionado, llena los campos
+        select.addEventListener('change', function () {
+            const opt = this.options[this.selectedIndex];
+
+            document.getElementById('inputNombre').value
+                = opt.dataset.nombre || '';
+            document.getElementById('inputApellidos').value
+                = opt.dataset.apellidos || '';
+            document.getElementById('inputEmail').value
+                = opt.dataset.email || '';
+            document.getElementById('inputTelefono').value
+                = opt.dataset.telefono || '';
+        });
+
+        // Si ya hay un usuario seleccionado (modo edición),
+        // disparamos el evento para que se llenen los campos
+        // solo si los campos están vacíos (no tenían datos previos)
+        window.addEventListener('DOMContentLoaded', function () {
+            if (select.value && !document.getElementById('inputNombre').value) {
+                select.dispatchEvent(new Event('change'));
+            }
+        });
+
+        // Preview de foto
+        document.getElementById('fotoInput')
+            .addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = ev => {
+                        document.getElementById('previewImg').src
+                            = ev.target.result;
+                        document.getElementById('preview')
+                            .style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+    </script>
+</body>
+
+</html>

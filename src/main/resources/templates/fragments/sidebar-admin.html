@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <aside th:fragment="sidebar" class="sidebar-admin">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <i class="bi bi-airplane-fill" style="color:var(--dark);"></i>
+            </div>
+            <span class="sidebar-brand">Fly74</span>
+            <span class="sidebar-role">Panel Admin</span>
+        </div>
+
+        <div class="nav-label">Principal</div>
+
+        <a th:href="@{/admin/dashboard}" class="nav-item-admin">
+            <i class="bi bi-speedometer2"></i>Dashboard
+        </a>
+
+        <div class="nav-label">Operaciones</div>
+
+        <a th:href="@{/admin/vuelos}" class="nav-item-admin">
+            <i class="bi bi-airplane"></i>Vuelos
+        </a>
+        <a th:href="@{/admin/reservas}" class="nav-item-admin">
+            <i class="bi bi-calendar-check"></i>Reservas
+        </a>
+        <a th:href="@{/admin/cotizaciones}" class="nav-item-admin">
+            <i class="bi bi-envelope"></i>Cotizaciones
+        </a>
+
+        <div class="nav-label">Recursos</div>
+
+        <a th:href="@{/admin/aeropuertos}" class="nav-item-admin">
+            <i class="bi bi-geo-alt"></i>Aeropuertos
+        </a>
+        <a th:href="@{/admin/aeronaves}" class="nav-item-admin">
+            <i class="bi bi-tools"></i>Aeronaves
+        </a>
+        <a th:href="@{/admin/pilotos}" class="nav-item-admin">
+            <i class="bi bi-person-badge"></i>Pilotos
+        </a>
+
+        <div class="nav-label">Usuarios</div>
+
+        <a th:href="@{/admin/usuarios}" class="nav-item-admin">
+            <i class="bi bi-people"></i>Usuarios
+        </a>
+        <a th:href="@{/admin/perfil}" class="nav-item-admin">
+            <i class="bi bi-person-gear"></i>Mi perfil
+        </a>
+        <a th:href="@{/admin/pagos}" class="nav-item-admin">
+            <i class="bi bi-credit-card"></i>Pagos
+        </a>
+
+        <div class="sidebar-footer mt-4">
+            <form th:action="@{/auth/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" style="width:100%;background:rgba(188,71,73,.1);
+                           border:1px solid rgba(188,71,73,.25);
+                           color:#ff7b7d;border-radius:var(--radius);
+                           padding:.65rem;font-size:.88rem;
+                           cursor:pointer;transition:var(--transition);
+                           display:flex;align-items:center;
+                           justify-content:center;gap:.5rem;">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Cerrar sesión
+                </button>
+            </form>
+        </div>
+
+    </aside>
+</body>
+
+</html>
