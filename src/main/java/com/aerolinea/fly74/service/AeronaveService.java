@@ -47,7 +47,7 @@ public class AeronaveService {
 
     public void eliminar(Long id) {
         Aeronave aeronave = obtenerPorId(id);
-        fileStorageService.eliminar(aeronave.getFoto());
         aeronaveRepository.deleteById(id);
+        fileStorageService.eliminar(aeronave.getFoto());
     }
 }

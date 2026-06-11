@@ -26,8 +26,8 @@
                     th:classappend="${estadoFiltro == 'TODAS'} ? ' active' : ''">
                     Todas
                 </a>
-                <a th:each="e : ${estados}" th:href="@{/admin/cotizaciones(estado=${e})}"
-                    class="admin-filter-pill" th:classappend="${estadoFiltro == e.name()} ? ' active' : ''" th:text="${e}">
+                <a th:each="e : ${estados}" th:href="@{/admin/cotizaciones(estado=${e})}" class="admin-filter-pill"
+                    th:classappend="${estadoFiltro == e.name()} ? ' active' : ''" th:text="${e}">
                 </a>
             </div>
 
@@ -75,6 +75,10 @@
                             <div>
                                 <i class="bi bi-calendar me-1" style="color:var(--lime);"></i>
                                 <span th:text="${c.fechaDeseada}"></span>
+                            </div>
+                            <div th:if="${c.fechaRegreso}">
+                                <i class="bi bi-calendar-check me-1" style="color:var(--lime);"></i>
+                                Regreso: <span th:text="${c.fechaRegreso}"></span>
                             </div>
                             <div>
                                 <i class="bi bi-arrow-left-right me-1" style="color:var(--lime);"></i>
@@ -135,7 +139,6 @@
 
         </main>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

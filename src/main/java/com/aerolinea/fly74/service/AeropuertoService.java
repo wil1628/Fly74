@@ -43,8 +43,7 @@ public class AeropuertoService {
 
     public void eliminar(Long id) {
         Aeropuerto aeropuerto = obtenerPorId(id);
-        // Eliminamos la foto del disco antes de borrar el registro
-        fileStorageService.eliminar(aeropuerto.getFoto());
         aeropuertoRepository.deleteById(id);
+        fileStorageService.eliminar(aeropuerto.getFoto());
     }
 }

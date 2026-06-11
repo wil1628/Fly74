@@ -5,6 +5,7 @@ import com.aerolinea.fly74.model.Pago;
 import com.aerolinea.fly74.model.Vuelo;
 import com.aerolinea.fly74.repository.*;
 import com.aerolinea.fly74.service.ReporteService;
+import com.aerolinea.fly74.service.VueloService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,13 +25,14 @@ public class AdminDashboardController {
         private final CotizacionRepository cotizacionRepository;
         private final PagoRepository pagoRepository;
 
-        // Los dos beans nuevos — Spring los inyecta automáticamente
+        private final VueloService vueloService;
         private final ReporteService reporteService;
 
         @GetMapping("/dashboard")
         public String dashboard(Model model) {
 
-                // ── Stats que ya tenías ────────────────────────────────
+                vueloService.actualizarEstadosVuelosPasados();
+
                 model.addAttribute("totalUsuarios",
                                 usuarioRepository.count());
                 model.addAttribute("vuelosDisponibles",
@@ -44,7 +46,6 @@ public class AdminDashboardController {
                                                                 Cotizacion.EstadoCotizacion.PENDIENTE)
                                                 .size());
 
-                // ── Stats de pagos que ya tenías ──────────────────────
                 model.addAttribute("totalRecaudado",
                                 pagoRepository.totalRecaudado());
                 model.addAttribute("pagosAprobados",
@@ -52,7 +53,6 @@ public class AdminDashboardController {
                 model.addAttribute("pagosRechazados",
                                 pagoRepository.countByEstado(Pago.EstadoPago.RECHAZADO));
 
-                // ── Listas que ya tenías ───────────────────────────────
                 model.addAttribute("ultimasCotizaciones",
                                 cotizacionRepository
                                                 .findByEstadoOrderByFechaSolicitudDesc(
@@ -62,8 +62,6 @@ public class AdminDashboardController {
                 model.addAttribute("ultimosPagos",
                                 pagoRepository.ultimosPagosAprobados()
                                                 .stream().limit(5).toList());
-
-                // ── NUEVO: Datos para gráficas Chart.js ───────────────
                 // Ingresos por mes (últimos 6 meses)
                 Map<String, java.math.BigDecimal> ingresos = reporteService.ingresosPorMes();
                 model.addAttribute("mesesLabels", ingresos.keySet().toArray());

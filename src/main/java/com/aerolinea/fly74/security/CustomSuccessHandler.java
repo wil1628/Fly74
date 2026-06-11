@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
+// Manejador personalizado para redirigir a los usuarios según su rol después de iniciar sesión
 @Component
 public class CustomSuccessHandler implements AuthenticationSuccessHandler {
 

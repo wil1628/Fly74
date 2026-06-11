@@ -76,18 +76,4 @@
     </footer>
 </body>
 
-<!-- Script de scroll reveal — agrégalo en cada página -->
-<script>
-    const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal')
-        .forEach(el => revealObserver.observe(el));
-</script>
-
 </html>

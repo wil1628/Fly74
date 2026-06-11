@@ -73,47 +73,6 @@
         </div>
     </div>
 
-    <script>
-        function togglePass(inputId, iconId) {
-            const inp = document.getElementById(inputId);
-            const ico = document.getElementById(iconId);
-            if (inp.type === 'password') {
-                inp.type = 'text';
-                ico.className = 'bi bi-eye-slash';
-            } else {
-                inp.type = 'password';
-                ico.className = 'bi bi-eye';
-            }
-        }
-
-        // Indicador de fuerza de contraseña
-        document.getElementById('passInput')
-            .addEventListener('input', function () {
-                const v = this.value;
-                const fill = document.getElementById('strengthFill');
-                const text = document.getElementById('strengthText');
-                let score = 0;
-                if (v.length >= 8) score++;
-                if (v.length >= 12) score++;
-                if (/[A-Z]/.test(v)) score++;
-                if (/[0-9]/.test(v)) score++;
-                if (/[^A-Za-z0-9]/.test(v)) score++;
-
-                const levels = [
-                    { w: '20%', c: '#bc4749', t: 'Muy débil' },
-                    { w: '40%', c: '#e67e22', t: 'Débil' },
-                    { w: '60%', c: '#f1c40f', t: 'Regular' },
-                    { w: '80%', c: '#a7c957', t: 'Fuerte' },
-                    { w: '100%', c: '#386641', t: 'Muy fuerte ✓' },
-                ];
-                const lvl = levels[Math.min(score - 1, 4)] || levels[0];
-                if (v.length === 0) { fill.style.width = '0'; text.textContent = ''; return; }
-                fill.style.width = lvl.w;
-                fill.style.background = lvl.c;
-                text.textContent = lvl.t;
-                text.style.color = lvl.c;
-            });
-    </script>
 </body>
 
 </html>

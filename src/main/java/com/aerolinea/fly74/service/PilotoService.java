@@ -47,7 +47,7 @@ public class PilotoService {
 
     public void eliminar(Long id) {
         Piloto piloto = obtenerPorId(id);
-        fileStorageService.eliminar(piloto.getFotoPerfil());
         pilotoRepository.deleteById(id);
+        fileStorageService.eliminar(piloto.getFotoPerfil());
     }
 }

@@ -71,13 +71,30 @@
                     <i class="bi bi-lock input-icon"></i>
                     <input type="password" th:field="*{password}" id="regPass" class="form-control-fly" style="padding-left:2.8rem;
                               padding-right:3rem;" th:classappend="${#fields.hasErrors('password')}
-                                       ? 'border-danger'" placeholder="Contraseña (mín. 8 caracteres)" required>
-                    <button type="button" onclick="toggleRegPass()" style="position:absolute;right:.8rem;
+                                       ? 'border-danger'"
+                        placeholder="Contraseña (8+, mayúsculas, minúsculas, números y símbolos)" required>
+                    <button type="button" onclick="togglePass('regPass', 'regEye')" style="position:absolute;right:.8rem;
                                top:50%;transform:translateY(-50%);
                                background:none;border:none;
                                color:var(--sage);cursor:pointer;">
                         <i class="bi bi-eye" id="regEye"></i>
                     </button>
+                </div>
+
+                <div style="margin-top:.35rem; margin-bottom:.25rem;">
+                    <div
+                        style="display:flex; align-items:center; justify-content:space-between; gap:.75rem; font-size:.82rem; color:var(--gray);">
+                        <span>Seguridad de la contraseña</span>
+                        <strong id="regStrengthText" style="color:var(--sage);">—</strong>
+                    </div>
+                    <div
+                        style="height:6px; border-radius:999px; overflow:hidden; background:#edf2ef; margin-top:.35rem;">
+                        <div id="regStrengthFill"
+                            style="height:100%; width:0; border-radius:999px; transition:width .2s, background-color .2s;">
+                        </div>
+                    </div>
+                    <small style="display:block; color:var(--gray); margin-top:.35rem;">La contraseña debe tener 8+
+                        caracteres con mayúsculas, minúsculas, números y un símbolo.</small>
                 </div>
                 <div style="color:var(--brick);font-size:.8rem;
                         margin-top:-.6rem;margin-bottom:.8rem;" th:if="${#fields.hasErrors('password')}"
@@ -104,20 +121,6 @@
             </div>
         </div>
     </div>
-
-    <script>
-        function toggleRegPass() {
-            const i = document.getElementById('regPass');
-            const e = document.getElementById('regEye');
-            if (i.type === 'password') {
-                i.type = 'text';
-                e.className = 'bi bi-eye-slash';
-            } else {
-                i.type = 'password';
-                e.className = 'bi bi-eye';
-            }
-        }
-    </script>
 </body>
 
 </html>

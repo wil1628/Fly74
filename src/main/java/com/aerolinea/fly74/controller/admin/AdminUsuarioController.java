@@ -60,8 +60,12 @@ public class AdminUsuarioController {
         @PostMapping("/{id}/eliminar")
         public String eliminar(@PathVariable Long id,
                         RedirectAttributes flash) {
-                usuarioRepository.deleteById(id);
-                flash.addFlashAttribute("exito", "Usuario eliminado.");
+                try {
+                        usuarioService.eliminarDesdeAdmin(id);
+                        flash.addFlashAttribute("exito", "Usuario eliminado.");
+                } catch (Exception e) {
+                        flash.addFlashAttribute("error", e.getMessage());
+                }
                 return "redirect:/admin/usuarios";
         }
 }

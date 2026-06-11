@@ -37,7 +37,7 @@
                         <input type="hidden" th:field="*{id}">
                         <input type="hidden" th:field="*{fotoPerfil}">
 
-                        <!-- ══ PASO 1: Seleccionar usuario ══════════════ -->
+                        <!-- Seleccionar usuario -->
                         <div class="form-section-title">
                             <i class="bi bi-link-45deg" style="color:var(--lime);"></i>
                             Cuenta de acceso
@@ -66,11 +66,6 @@
                                 <option value="" data-nombre="" data-apellidos="" data-email="" data-telefono="">
                                     — Selecciona un usuario —
                                 </option>
-                                <!--
-                                Pasamos los datos del usuario como
-                                data-attributes para leerlos con JS
-                                sin necesidad de llamar al servidor.
-                            -->
                                 <option th:each="u : ${usuariosPiloto}" th:value="${u.id}" th:text="${u.nombre}
                                             + ' ' + ${u.apellidos}
                                             + ' · ' + ${u.email}" th:attr="
@@ -89,7 +84,7 @@
                             </div>
                         </div>
 
-                        <!-- ══ PASO 2: Datos personales (auto-llenado) ══ -->
+                        <!-- Datos personales (auto-llenado) -->
                         <div class="form-section-title">
                             <i class="bi bi-person-fill" style="color:var(--lime);"></i>
                             Datos personales
@@ -122,7 +117,7 @@
                             </div>
                         </div>
 
-                        <!-- ══ PASO 3: Datos profesionales ══════════════ -->
+                        <!--Datos profesionales -->
                         <div class="form-section-title">
                             <i class="bi bi-airplane-fill" style="color:var(--lime);"></i>
                             Datos profesionales
@@ -162,7 +157,7 @@
                             </div>
                         </div>
 
-                        <!-- ══ PASO 4: Foto ══════════════════════════════ -->
+                        <!-- Foto -->
                         <div class="form-section-title">
                             <i class="bi bi-camera-fill" style="color:var(--lime);"></i>
                             Foto de perfil
@@ -206,50 +201,6 @@
 
         </main>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        const select = document.getElementById('usuarioSelect');
-
-        // Al cambiar el usuario seleccionado, llena los campos
-        select.addEventListener('change', function () {
-            const opt = this.options[this.selectedIndex];
-
-            document.getElementById('inputNombre').value
-                = opt.dataset.nombre || '';
-            document.getElementById('inputApellidos').value
-                = opt.dataset.apellidos || '';
-            document.getElementById('inputEmail').value
-                = opt.dataset.email || '';
-            document.getElementById('inputTelefono').value
-                = opt.dataset.telefono || '';
-        });
-
-        // Si ya hay un usuario seleccionado (modo edición),
-        // disparamos el evento para que se llenen los campos
-        // solo si los campos están vacíos (no tenían datos previos)
-        window.addEventListener('DOMContentLoaded', function () {
-            if (select.value && !document.getElementById('inputNombre').value) {
-                select.dispatchEvent(new Event('change'));
-            }
-        });
-
-        // Preview de foto
-        document.getElementById('fotoInput')
-            .addEventListener('change', function (e) {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = ev => {
-                        document.getElementById('previewImg').src
-                            = ev.target.result;
-                        document.getElementById('preview')
-                            .style.display = 'block';
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-    </script>
 </body>
 
 </html>

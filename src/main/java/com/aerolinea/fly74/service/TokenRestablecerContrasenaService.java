@@ -47,9 +47,7 @@ public class TokenRestablecerContrasenaService {
         });
     }
 
-    /**
-     * Valida que el token exista, no haya expirado y no haya sido usado.
-     */
+    // Valida que el token exista, no haya expirado y no haya sido usado.
     public TokenRestablecerContrasena validarToken(String tokenStr) {
 
         TokenRestablecerContrasena token = tokenRestablecerContrasenaRepository.findByToken(tokenStr)
@@ -69,9 +67,7 @@ public class TokenRestablecerContrasenaService {
         return token;
     }
 
-    /**
-     * Cambia la contraseña usando el token validado.
-     */
+    // Cambia la contraseña usando el token validado
     @Transactional
     public void resetearPassword(String tokenStr, String nuevaPassword) {
 

@@ -26,7 +26,7 @@
                 <span th:text="${exito}"></span>
             </div>
 
-            <!-- ══ STATS PRINCIPALES ══════════════════════════ -->
+            <!-- STATS PRINCIPALES -->
             <div class="row g-3 mb-4">
                 <div class="col-sm-6 col-xl-3">
                     <a th:href="@{/admin/usuarios}" class="stat-card" style="color:inherit;text-decoration:none;">
@@ -74,7 +74,7 @@
                 </div>
             </div>
 
-            <!-- ══ STATS FINANCIERAS ══════════════════════════ -->
+            <!-- STATS FINANCIERAS -->
             <div class="row g-3 mb-4">
                 <div class="col-md-6 col-xl-4">
                     <div style="background:linear-gradient(135deg,
@@ -127,7 +127,7 @@
                 </div>
             </div>
 
-            <!-- ══ ACCIONES RÁPIDAS ═══════════════════════════ -->
+            <!-- ACCIONES RÁPIDAS -->
             <div class="dashboard-section">
                 <div style="font-family:var(--font-display);font-size:1rem;
                         font-weight:700;color:var(--hunter);
@@ -150,7 +150,7 @@
                 </div>
             </div>
 
-            <!-- ══ GRÁFICAS ROW 1 ════════════════════════════ -->
+            <!-- GRÁFICAS ROW 1 -->
             <div class="row g-3 mb-4">
 
                 <!-- Ingresos por mes -->
@@ -199,7 +199,7 @@
                 </div>
             </div>
 
-            <!-- ══ GRÁFICAS ROW 2 ════════════════════════════ -->
+            <!-- GRÁFICAS ROW 2 -->
             <div class="row g-3 mb-4">
 
                 <!-- Reservas por mes -->
@@ -233,7 +233,7 @@
                 </div>
             </div>
 
-            <!-- ══ GRÁFICA ROW 3: Métodos de pago ══════════ -->
+            <!-- GRÁFICA ROW 3: Métodos de pago -->
             <div class="row g-3 mb-4">
                 <div class="col-md-5">
                     <div class="card-fly dashboard-chart-card">
@@ -350,7 +350,7 @@
                 </div>
             </div>
 
-            <!-- ══ TABLAS ═════════════════════════════════════ -->
+            <!-- TABLAS -->
             <div class="row g-4">
 
                 <!-- Cotizaciones pendientes -->
@@ -508,21 +508,21 @@
         </main>
     </div>
 
-    <!-- ══ CHART.JS ═══════════════════════════════════════════════ -->
+    <!-- CHART.JS -->
     <script th:inline="javascript">
         /*<![CDATA[*/
 
         // Datos del servidor (JSON strings)
-        const mesesLabels = /*[[${mesesLabels}]]*/ [];
-        const mesesIngresos = /*[[${mesesIngresos}]]*/ [];
-        const reservasMesLabels = /*[[${reservasMesLabels}]]*/ [];
-        const reservasMesValores = /*[[${reservasMesValores}]]*/ [];
-        const destinosLabels = /*[[${destinosLabels}]]*/ [];
-        const destinosValores = /*[[${destinosValores}]]*/ [];
-        const estadosLabels = /*[[${estadosReservaLabels}]]*/ [];
-        const estadosValores = /*[[${estadosReservaValores}]]*/ [];
-        const metodosPagoLabels = /*[[${metodosPagoLabels}]]*/ [];
-        const metodosPagoValores = /*[[${metodosPagoValores}]]*/ [];
+        const mesesLabels = /*[[${mesesLabels}]]*/[];
+        const mesesIngresos = /*[[${mesesIngresos}]]*/[];
+        const reservasMesLabels = /*[[${reservasMesLabels}]]*/[];
+        const reservasMesValores = /*[[${reservasMesValores}]]*/[];
+        const destinosLabels = /*[[${destinosLabels}]]*/[];
+        const destinosValores = /*[[${destinosValores}]]*/[];
+        const estadosLabels = /*[[${estadosReservaLabels}]]*/[];
+        const estadosValores = /*[[${estadosReservaValores}]]*/[];
+        const metodosPagoLabels = /*[[${metodosPagoLabels}]]*/[];
+        const metodosPagoValores = /*[[${metodosPagoValores}]]*/[];
 
         // Paleta corporativa
         const HUNTER = '#386641';
@@ -538,7 +538,7 @@
         Chart.defaults.font = baseFont;
         Chart.defaults.color = '#6c757d';
 
-        // ── 1. Ingresos por mes (Line chart) ──────────────────────
+        // Ingresos por mes (Line chart)
         new Chart(document.getElementById('chartIngresos'), {
             type: 'line',
             data: {
@@ -583,7 +583,7 @@
             }
         });
 
-        // ── 2. Estados de reservas (Doughnut) ─────────────────────
+        // Estados de reservas (Doughnut)
         new Chart(document.getElementById('chartEstadosReserva'), {
             type: 'doughnut',
             data: {
@@ -608,7 +608,7 @@
             }
         });
 
-        // ── 3. Reservas por mes (Bar chart) ───────────────────────
+        // Reservas por mes (Bar chart)
         new Chart(document.getElementById('chartReservasMes'), {
             type: 'bar',
             data: {
@@ -637,7 +637,7 @@
             }
         });
 
-        // ── 4. Top destinos (Horizontal bar) ──────────────────────
+        // Top destinos (Horizontal bar)
         new Chart(document.getElementById('chartDestinos'), {
             type: 'bar',
             data: {
@@ -667,7 +667,7 @@
             }
         });
 
-        // ── 5. Métodos de pago (Pie chart) ────────────────────────
+        // Métodos de pago (Pie chart)
         new Chart(document.getElementById('chartMetodosPago'), {
             type: 'pie',
             data: {
@@ -691,11 +691,7 @@
                 }
             }
         });
-
-        /*]]>*/
     </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

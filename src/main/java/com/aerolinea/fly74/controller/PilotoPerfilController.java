@@ -3,6 +3,7 @@ package com.aerolinea.fly74.controller;
 import com.aerolinea.fly74.model.Piloto;
 import com.aerolinea.fly74.model.Usuario;
 import com.aerolinea.fly74.repository.PilotoRepository;
+import com.aerolinea.fly74.util.PasswordStrengthUtil;
 import com.aerolinea.fly74.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -130,9 +131,9 @@ public class PilotoPerfilController {
                         return "redirect:/piloto/perfil";
                 }
 
-                if (passwordNueva.length() < 8) {
+                if (!PasswordStrengthUtil.isStrong(passwordNueva)) {
                         flash.addFlashAttribute("errorPassword",
-                                        "Mínimo 8 caracteres.");
+                                        "La contraseña debe tener al menos 8 caracteres e incluir mayúsculas, minúsculas, números y símbolos.");
                         return "redirect:/piloto/perfil";
                 }
 

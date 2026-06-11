@@ -1532,10 +1532,10 @@ h6 {
 
 /* Alertas */
 .alert-fly-success {
-    background: rgba(56, 102, 65, .08);
+    background: linear-gradient(135deg, var(--dark), var(--hunter));
     border: 1px solid rgba(56, 102, 65, .2);
     border-left: 4px solid var(--hunter);
-    color: var(--hunter);
+    color: rgb(255, 255, 255);
     border-radius: var(--radius);
     padding: .9rem 1.2rem;
     display: flex;
@@ -1560,10 +1560,10 @@ h6 {
 }
 
 .alert-fly-info {
-    background: rgba(167, 201, 87, .08);
+    background: linear-gradient(135deg, var(--dark), var(--hunter));
     border: 1px solid rgba(167, 201, 87, .25);
     border-left: 4px solid var(--lime);
-    color: #5a7a20;
+    color: #f8f9f8;
     border-radius: var(--radius);
     padding: .9rem 1.2rem;
     display: flex;
@@ -1575,9 +1575,9 @@ h6 {
 
 /* Perfil */
 .profile-avatar {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
+    width: 160px;
+    height: 160px;
+    border-radius: 20%;
     object-fit: cover;
     border: 4px solid var(--lime);
     box-shadow: 0 4px 20px rgba(167, 201, 87, .3);

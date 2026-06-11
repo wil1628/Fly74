@@ -192,30 +192,6 @@
     </main>
 
     <div th:replace="~{fragments/footer :: footer}"></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Formato tarjeta
-        document.getElementById('cardNumber').addEventListener('input', function (e) {
-            let v = e.target.value.replace(/\D/g, '').substring(0, 16);
-            e.target.value = v.replace(/(.{4})/g, '$1 ').trim();
-            document.getElementById('cardDisplay').textContent =
-                (v + '................').substring(0, 16)
-                    .replace(/(.{4})/g, '$1 ').trim()
-                    .replace(/\./g, '•');
-        });
-
-        document.getElementById('cardName').addEventListener('input', function (e) {
-            document.getElementById('nameDisplay').textContent =
-                e.target.value.toUpperCase() || 'NOMBRE APELLIDO';
-        });
-
-        document.getElementById('cardExp').addEventListener('input', function (e) {
-            let v = e.target.value.replace(/\D/g, '').substring(0, 4);
-            if (v.length >= 2) v = v.substring(0, 2) + '/' + v.substring(2);
-            e.target.value = v;
-            document.getElementById('expDisplay').textContent = v || 'MM/AA';
-        });
-    </script>
 </body>
 
 </html>

@@ -41,6 +41,7 @@ public class Usuario {
 
     @NotBlank(message = "La contraseña es obligatoria")
     @Size(min = 8, message = "Mínimo 8 caracteres")
+    @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z\\d]).{8,}$", message = "La contraseña debe incluir mayúsculas, minúsculas, números y caracteres especiales.")
     private String password;
 
     @Pattern(regexp = "^[0-9\\-\\+\\s]{7,20}$|^$", message = "Teléfono inválido")

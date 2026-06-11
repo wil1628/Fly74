@@ -47,7 +47,7 @@
 
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold">
-                                    Código IATA
+                                    Código
                                 </label>
                                 <input type="text" th:field="*{codigoIATA}" class="form-control" placeholder="SJO"
                                     maxlength="4">
@@ -117,24 +117,6 @@
 
         </main>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-    </script>
-    <script>
-        // Previsualización de imagen antes de guardar
-        document.getElementById('fotoInput')
-            .addEventListener('change', function (e) {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function (ev) {
-                        document.getElementById('previewImg').src = ev.target.result;
-                        document.getElementById('preview').style.display = 'block';
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-    </script>
 </body>
 
 </html>

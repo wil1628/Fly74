@@ -52,6 +52,9 @@ public class Cotizacion {
     @NotNull(message = "La fecha es obligatoria")
     private LocalDate fechaDeseada;
 
+    @Column(name = "fecha_regreso")
+    private LocalDate fechaRegreso;
+
     @NotNull(message = "Indica la cantidad de adultos")
     @Min(value = 1, message = "Debe haber al menos 1 adulto")
     private Integer cantidadAdultos;

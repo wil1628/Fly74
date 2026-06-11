@@ -43,21 +43,18 @@ public class AuthController {
     }
 
     @Valid // activa las validaciones de Bean Validation definidas en Usuario.
-           // BindingResult captura los errores de validación sin lanzar excepción.
     @PostMapping("/registro/guardar")
     public String guardarRegistro(
             @Valid @ModelAttribute("usuario") Usuario usuario,
             BindingResult resultado,
             RedirectAttributes flash) {
 
-        // Si hay errores de validación, regresamos al formulario con los mensajes
         if (resultado.hasErrors()) {
             return "auth/registro";
         }
 
         try {
             usuarioService.registrar(usuario);
-            // Mensaje de éxito que se muestra una sola vez tras el redirect
             flash.addFlashAttribute("exito",
                     "¡Cuenta creada exitosamente! Ya puedes iniciar sesión.");
             return "redirect:/auth/login";

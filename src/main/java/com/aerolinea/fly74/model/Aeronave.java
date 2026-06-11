@@ -23,14 +23,12 @@ public class Aeronave {
     @Column(nullable = false, length = 100)
     private String modelo;
 
-    // Matrícula única de la aeronave
     @Column(nullable = false, unique = true, length = 20)
     private String matricula;
 
     @Column(name = "capacidad_pasajeros", nullable = false)
     private Integer capacidadPasajeros;
 
-    // Capacidad de carga en kg
     @Column(name = "capacidad_carga_kg")
     private Double capacidadCargaKg;
 

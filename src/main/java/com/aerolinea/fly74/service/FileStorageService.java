@@ -15,14 +15,7 @@ public class FileStorageService {
     @Value("${app.upload.dir}")
     private String uploadDir;
 
-    /**
-     * Guarda un archivo subido en una subcarpeta específica.
-     * Retorna la ruta pública para usar en <img th:src>.
-     *
-     * @param archivo    archivo subido desde el formulario
-     * @param subcarpeta ej: "pilotos", "aeronaves", "aeropuertos"
-     * @return ruta pública ej: /uploads/pilotos/abc123.jpg
-     */
+    // Guarda el archivo y retorna la ruta pública para acceder a él
     public String guardar(MultipartFile archivo, String subcarpeta)
             throws IOException {
 

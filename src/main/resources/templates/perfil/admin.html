@@ -263,24 +263,6 @@
 
         </main>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        document.getElementById('adminFotoInput')
-            .addEventListener('change', function (e) {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = ev => {
-                        document.getElementById('adminPreviewImg').src
-                            = ev.target.result;
-                        document.getElementById('adminPreview')
-                            .style.display = 'block';
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-    </script>
 </body>
 
 </html>

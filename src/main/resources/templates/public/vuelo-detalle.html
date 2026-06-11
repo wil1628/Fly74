@@ -1,358 +1,544 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-<head th:replace="~{fragments/head :: head('Detalle de vuelo')}">
-</head>
+<head th:replace="~{fragments/head :: head('Detalle de vuelo')}"></head>
 
 <body>
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 
     <main>
 
-        <!-- Header -->
-        <section style="background:linear-gradient(135deg,
-                    var(--dark),var(--hunter));
-                    padding:3rem 0;">
-            <div class="container">
-                <a th:href="@{/vuelos}" style="color:rgba(242,232,207,.6);
-                      text-decoration:none;font-size:.88rem;
-                      display:inline-flex;align-items:center;
-                      gap:.4rem;margin-bottom:1.2rem;
-                      transition:color .2s;" onmouseover="this.style.color='var(--lime)'"
-                    onmouseout="this.style.color='rgba(242,232,207,.6)'">
-                    <i class="bi bi-arrow-left"></i>Volver a vuelos
+        <!-- HERO HEADER con ruta grande -->
+        <section style="background:linear-gradient(135deg,var(--dark),var(--hunter));
+                    padding:2.5rem 0 3.5rem;position:relative;overflow:hidden;">
+
+            <div style="position:absolute;inset:0;
+                    background:radial-gradient(circle at 15% 50%,rgba(56,102,65,.2) 0%,transparent 50%),
+                               radial-gradient(circle at 85% 20%,rgba(167,201,87,.08) 0%,transparent 45%);
+                    pointer-events:none;"></div>
+
+            <div class="container" style="position:relative;z-index:1;">
+
+                <a th:href="@{/vuelos}" style="color:rgba(242,232,207,.55);text-decoration:none;font-size:.87rem;
+                      display:inline-flex;align-items:center;gap:.4rem;margin-bottom:2rem;transition:color .2s;"
+                    onmouseover="this.style.color='var(--lime)'" onmouseout="this.style.color='rgba(242,232,207,.55)'">
+                    <i class="bi bi-arrow-left"></i> Volver a vuelos disponibles
                 </a>
-                <h2 style="font-family:var(--font-display);
-                        color:var(--cream);margin:0;">
-                    Detalle del vuelo
-                    <span style="color:var(--lime);">
-                        #<span th:text="${vuelo.id}"></span>
+
+                <!-- Ruta grande -->
+                <div style="display:flex;align-items:center;justify-content:space-between;
+                        gap:1rem;flex-wrap:wrap;">
+                    <div>
+                        <div style="font-family:var(--font-display);font-size:clamp(2.5rem,7vw,4rem);
+                                font-weight:900;color:white;line-height:1;" th:text="${vuelo.origen.codigoIATA}"></div>
+                        <div style="color:var(--cream);font-weight:600;font-size:.95rem;margin-top:.3rem;"
+                            th:text="${vuelo.origen.nombre}"></div>
+                        <div style="color:rgba(242,232,207,.5);font-size:.78rem;" th:text="${vuelo.origen.provincia}">
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:center;
+                            gap:.4rem;flex-shrink:0;">
+                        <i class="bi bi-airplane-fill ruta-arrow" style="font-size:1.8rem;color:var(--lime);"></i>
+                        <div style="height:2px;width:80px;
+                                background:linear-gradient(90deg,var(--hunter),var(--lime),var(--hunter));
+                                border-radius:2px;"></div>
+                        <div style="font-size:.68rem;color:rgba(242,232,207,.4);
+                                text-transform:uppercase;letter-spacing:.07em;">
+                            Charter privado
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-family:var(--font-display);font-size:clamp(2.5rem,7vw,4rem);
+                                font-weight:900;color:white;line-height:1;" th:text="${vuelo.destino.codigoIATA}">
+                        </div>
+                        <div style="color:var(--cream);font-weight:600;font-size:.95rem;margin-top:.3rem;"
+                            th:text="${vuelo.destino.nombre}"></div>
+                        <div style="color:rgba(242,232,207,.5);font-size:.78rem;" th:text="${vuelo.destino.provincia}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status badge -->
+                <div style="margin-top:1.4rem;">
+                    <span class="badge-disponible" style="display:inline-flex;align-items:center;gap:.5rem;
+                             font-size:.75rem;font-weight:800;letter-spacing:.07em;">
+                        <span style="width:7px;height:7px;border-radius:50%;background:var(--lime);
+                                 display:inline-block;animation:pulse-green 1.5s ease infinite;"></span>
+                        DISPONIBLE · Vuelo #<span th:text="${vuelo.id}"></span>
                     </span>
-                </h2>
+                </div>
             </div>
         </section>
 
+        <!-- CONTENIDO PRINCIPAL -->
         <section class="container py-5">
             <div class="row g-4">
 
-                <!-- Info principal -->
+                <!-- COLUMNA IZQUIERDA -->
                 <div class="col-lg-8">
 
-                    <!-- Ruta grande -->
+                    <!-- ITINERARIO -->
                     <div class="card-fly mb-4 animate-fade-up">
-                        <div style="padding:2rem;">
-                            <div class="ruta-container" style="padding:2rem;margin:0 0 1.5rem;">
-                                <div class="text-center">
-                                    <div style="font-family:var(--font-display);
-                                            font-size:3rem;font-weight:900;
-                                            color:var(--hunter);
-                                            line-height:1;" th:text="${vuelo.origen.codigoIATA}">
+                        <div style="display:flex;align-items:center;gap:.6rem;
+                                padding:1.4rem 1.8rem 1rem;
+                                border-bottom:1px solid rgba(56,102,65,.07);">
+                            <i class="bi bi-clock-history" style="color:var(--lime);font-size:1.1rem;"></i>
+                            <h5 style="font-family:var(--font-display);color:var(--hunter);margin:0;font-size:1.05rem;">
+                                Itinerario del vuelo
+                            </h5>
+                        </div>
+                        <div style="padding:1.4rem 1.8rem;">
+
+                            <!-- Salida -->
+                            <div style="display:flex;align-items:flex-start;gap:1rem;">
+                                <div style="width:14px;height:14px;border-radius:50%;
+                                        background:var(--lime);border:3px solid var(--lime);
+                                        flex-shrink:0;margin-top:.3rem;"></div>
+                                <div style="flex:1;">
+                                    <div style="font-family:var(--font-display);font-size:1.6rem;
+                                            font-weight:900;color:var(--hunter);line-height:1;"
+                                        th:text="${#temporals.format(vuelo.fechaSalida,'HH:mm')}"></div>
+                                    <div style="font-size:.8rem;color:var(--gray);margin:.15rem 0 .3rem;"
+                                        th:text="${#temporals.format(vuelo.fechaSalida,'dd MMMM yyyy')}"></div>
+                                    <div style="display:flex;align-items:center;gap:.5rem;
+                                            font-size:.88rem;color:var(--dark);font-weight:600;">
+                                        <span class="ruta-badge" style="font-size:.72rem;"
+                                            th:text="${vuelo.origen.codigoIATA}"></span>
+                                        <span th:text="${vuelo.origen.nombre}"></span>
                                     </div>
-                                    <div style="color:var(--dark);
-                                            font-weight:600;margin-top:.3rem;" th:text="${vuelo.origen.nombre}">
+                                    <div style="font-size:.78rem;color:var(--gray);margin-top:.15rem;"
+                                        th:text="${vuelo.origen.provincia}"></div>
+                                </div>
+                                <span class="badge-pendiente" style="font-size:.7rem;text-transform:uppercase;
+                                                                  letter-spacing:.05em;">Salida</span>
+                            </div>
+
+                            <!-- Línea conectora -->
+                            <div style="display:flex;align-items:center;gap:.8rem;
+                                    padding:.5rem 0 .5rem 6px;margin-left:1px;">
+                                <div style="width:2px;height:38px;
+                                        background:linear-gradient(to bottom,var(--lime),var(--sage));
+                                        border-radius:2px;flex-shrink:0;"></div>
+                                <i class="bi bi-airplane-fill"
+                                    style="color:var(--sage);font-size:.9rem;opacity:.65;"></i>
+                            </div>
+
+                            <!-- Llegada -->
+                            <div style="display:flex;align-items:flex-start;gap:1rem;">
+                                <div style="width:14px;height:14px;border-radius:50%;
+                                        background:var(--hunter);border:3px solid var(--hunter);
+                                        flex-shrink:0;margin-top:.3rem;"></div>
+                                <div style="flex:1;">
+                                    <div style="font-family:var(--font-display);font-size:1.6rem;
+                                            font-weight:900;color:var(--hunter);line-height:1;"
+                                        th:text="${#temporals.format(vuelo.fechaLlegada,'HH:mm')}"></div>
+                                    <div style="font-size:.8rem;color:var(--gray);margin:.15rem 0 .3rem;"
+                                        th:text="${#temporals.format(vuelo.fechaLlegada,'dd MMMM yyyy')}"></div>
+                                    <div style="display:flex;align-items:center;gap:.5rem;
+                                            font-size:.88rem;color:var(--dark);font-weight:600;">
+                                        <span class="ruta-badge" style="font-size:.72rem;"
+                                            th:text="${vuelo.destino.codigoIATA}"></span>
+                                        <span th:text="${vuelo.destino.nombre}"></span>
                                     </div>
-                                    <div style="color:var(--gray);font-size:.8rem;" th:text="${vuelo.origen.provincia}">
+                                    <div style="font-size:.78rem;color:var(--gray);margin-top:.15rem;"
+                                        th:text="${vuelo.destino.provincia}"></div>
+                                </div>
+                                <span class="badge-reservado" style="font-size:.7rem;text-transform:uppercase;
+                                                                  letter-spacing:.05em;">Llegada</span>
+                            </div>
+
+                            <!-- Grid tipo/estado -->
+                            <div class="row g-3 mt-3">
+                                <div class="col-sm-6">
+                                    <div style="background:var(--light);border-radius:var(--radius);padding:1rem;">
+                                        <div style="font-size:.75rem;color:var(--gray);margin-bottom:.3rem;">
+                                            <i class="bi bi-tag me-1" style="color:var(--lime);"></i>Tipo de vuelo
+                                        </div>
+                                        <div style="font-weight:600;color:var(--dark);" th:text="${vuelo.tipo}"></div>
                                     </div>
                                 </div>
-                                <div style="text-align:center;
-                                        flex:1;padding:0 1rem;">
-                                    <div style="color:var(--lime);
-                                            font-size:2rem;">
-                                        <i class="bi bi-airplane-fill"></i>
-                                    </div>
-                                    <div style="height:2px;
-                                            background:linear-gradient(90deg,
-                                                var(--hunter),var(--lime),
-                                                var(--hunter));
-                                            border-radius:2px;
-                                            margin:.5rem 0;">
-                                    </div>
-                                    <div style="font-size:.75rem;
-                                            color:var(--gray);">
-                                        Charter privado
-                                    </div>
-                                </div>
-                                <div class="text-center">
-                                    <div style="font-family:var(--font-display);
-                                            font-size:3rem;font-weight:900;
-                                            color:var(--hunter);
-                                            line-height:1;" th:text="${vuelo.destino.codigoIATA}">
-                                    </div>
-                                    <div style="color:var(--dark);
-                                            font-weight:600;margin-top:.3rem;" th:text="${vuelo.destino.nombre}">
-                                    </div>
-                                    <div style="color:var(--gray);font-size:.8rem;"
-                                        th:text="${vuelo.destino.provincia}">
+                                <div class="col-sm-6">
+                                    <div style="background:var(--light);border-radius:var(--radius);padding:1rem;">
+                                        <div style="font-size:.75rem;color:var(--gray);margin-bottom:.3rem;">
+                                            <i class="bi bi-circle-fill me-1"
+                                                style="color:var(--lime);font-size:.45rem;vertical-align:.1em;"></i>Estado
+                                        </div>
+                                        <span class="badge-disponible" th:text="${vuelo.estado}"></span>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Info en grid -->
-                            <div class="row g-3">
-                                <div class="col-sm-6">
-                                    <div style="background:var(--light);
-                                            border-radius:var(--radius);
-                                            padding:1rem;">
-                                        <div style="font-size:.75rem;
-                                                color:var(--gray);
-                                                margin-bottom:.3rem;">
-                                            <i class="bi bi-calendar-event me-1" style="color:var(--lime);"></i>
-                                            Salida
-                                        </div>
-                                        <div style="font-weight:600;
-                                                color:var(--dark);" th:text="${#temporals.format(
-                                             vuelo.fechaSalida,
-                                             'dd MMMM yyyy · HH:mm')}">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div style="background:var(--light);
-                                            border-radius:var(--radius);
-                                            padding:1rem;">
-                                        <div style="font-size:.75rem;
-                                                color:var(--gray);
-                                                margin-bottom:.3rem;">
-                                            <i class="bi bi-calendar-check me-1" style="color:var(--lime);"></i>
-                                            Llegada
-                                        </div>
-                                        <div style="font-weight:600;
-                                                color:var(--dark);" th:text="${#temporals.format(
-                                             vuelo.fechaLlegada,
-                                             'dd MMMM yyyy · HH:mm')}">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div style="background:var(--light);
-                                            border-radius:var(--radius);
-                                            padding:1rem;">
-                                        <div style="font-size:.75rem;
-                                                color:var(--gray);
-                                                margin-bottom:.3rem;">
-                                            <i class="bi bi-tag me-1" style="color:var(--lime);"></i>
-                                            Tipo
-                                        </div>
-                                        <div style="font-weight:600;" th:text="${vuelo.tipo}">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div style="background:var(--light);
-                                            border-radius:var(--radius);
-                                            padding:1rem;">
-                                        <div style="font-size:.75rem;
-                                                color:var(--gray);
-                                                margin-bottom:.3rem;">
-                                            <i class="bi bi-circle-fill me-1" style="color:var(--lime);
-                                                  font-size:.5rem;"></i>
-                                            Estado
-                                        </div>
-                                        <span class="badge-disponible" th:text="${vuelo.estado}">
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div th:if="${vuelo.descripcion}" style="margin-top:1.5rem;padding-top:1.5rem;
-                                    border-top:1px solid
-                                    rgba(56,102,65,.08);">
-                                <div style="font-size:.8rem;color:var(--gray);
-                                        margin-bottom:.4rem;">
+                            <!-- Descripción -->
+                            <div th:if="${vuelo.descripcion}" style="margin-top:1.2rem;padding:.9rem 1.1rem;
+                                    border-left:3px solid var(--lime);
+                                    background:rgba(56,102,65,.03);
+                                    border-radius:0 var(--radius) var(--radius) 0;">
+                                <div style="font-size:.72rem;color:var(--gray);font-weight:700;
+                                        text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem;">
                                     Descripción
                                 </div>
-                                <p style="margin:0;color:var(--dark);" th:text="${vuelo.descripcion}">
-                                </p>
+                                <p style="margin:0;color:var(--dark);" th:text="${vuelo.descripcion}"></p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Aeronave -->
+                    <!-- QUÉ INCLUYE -->
                     <div class="card-fly mb-4 animate-fade-up delay-1">
-                        <div style="padding:1.5rem;">
-                            <h5 style="font-family:var(--font-display);
-                                    color:var(--hunter);
-                                    margin-bottom:1.2rem;
-                                    display:flex;align-items:center;
-                                    gap:.5rem;">
-                                <i class="bi bi-tools" style="color:var(--lime);"></i>
-                                Aeronave
+                        <div style="display:flex;align-items:center;gap:.6rem;
+                                padding:1.4rem 1.8rem 1rem;
+                                border-bottom:1px solid rgba(56,102,65,.07);">
+                            <i class="bi bi-check-circle" style="color:var(--lime);font-size:1.1rem;"></i>
+                            <h5 style="font-family:var(--font-display);color:var(--hunter);margin:0;font-size:1.05rem;">
+                                ¿Qué incluye este charter?
                             </h5>
-                            <div style="display:flex;gap:1.2rem;
-                                    align-items:center;">
-                                <img th:if="${vuelo.aeronave.foto}" th:src="@{${vuelo.aeronave.foto}}" style="width:90px;height:65px;
-                                        object-fit:cover;
-                                        border-radius:var(--radius);" alt="Aeronave">
-                                <div style="width:90px;height:65px;
-                                        background:linear-gradient(135deg,
-                                            rgba(56,102,65,.1),
-                                            rgba(167,201,87,.15));
-                                        border-radius:var(--radius);
-                                        display:flex;align-items:center;
-                                        justify-content:center;
-                                        font-size:2rem;color:var(--sage);" th:unless="${vuelo.aeronave.foto}">
+                        </div>
+                        <div style="padding:1.4rem 1.8rem;">
+                            <div class="row g-3">
+
+                                <div class="col-sm-6">
+                                    <div style="display:flex;align-items:flex-start;gap:.8rem;">
+                                        <div class="stat-icon lime"
+                                            style="width:38px;height:38px;font-size:.95rem;flex-shrink:0;">
+                                            <i class="bi bi-shield-check"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-size:.88rem;color:var(--dark);font-weight:700;">
+                                                Vuelo privado exclusivo
+                                            </div>
+                                            <div
+                                                style="font-size:.78rem;color:var(--gray);line-height:1.4;margin-top:.1rem;">
+                                                Solo tú y tus acompañantes a bordo
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div style="display:flex;align-items:flex-start;gap:.8rem;">
+                                        <div class="stat-icon lime"
+                                            style="width:38px;height:38px;font-size:.95rem;flex-shrink:0;">
+                                            <i class="bi bi-luggage"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-size:.88rem;color:var(--dark);font-weight:700;">
+                                                Equipaje incluido
+                                            </div>
+                                            <div
+                                                style="font-size:.78rem;color:var(--gray);line-height:1.4;margin-top:.1rem;">
+                                                Sin cargos adicionales por maletas
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div style="display:flex;align-items:flex-start;gap:.8rem;">
+                                        <div class="stat-icon lime"
+                                            style="width:38px;height:38px;font-size:.95rem;flex-shrink:0;">
+                                            <i class="bi bi-person-badge"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-size:.88rem;color:var(--dark);font-weight:700;">
+                                                Piloto certificado
+                                            </div>
+                                            <div
+                                                style="font-size:.78rem;color:var(--gray);line-height:1.4;margin-top:.1rem;">
+                                                Licencia vigente y experiencia verificada
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div style="display:flex;align-items:flex-start;gap:.8rem;">
+                                        <div class="stat-icon lime"
+                                            style="width:38px;height:38px;font-size:.95rem;flex-shrink:0;">
+                                            <i class="bi bi-geo-alt"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-size:.88rem;color:var(--dark);font-weight:700;">
+                                                Destino directo
+                                            </div>
+                                            <div
+                                                style="font-size:.78rem;color:var(--gray);line-height:1.4;margin-top:.1rem;">
+                                                Sin escalas ni conexiones intermedias
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div style="display:flex;align-items:flex-start;gap:.8rem;">
+                                        <div class="stat-icon lime"
+                                            style="width:38px;height:38px;font-size:.95rem;flex-shrink:0;">
+                                            <i class="bi bi-clock"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-size:.88rem;color:var(--dark);font-weight:700;">
+                                                Horario flexible
+                                            </div>
+                                            <div
+                                                style="font-size:.78rem;color:var(--gray);line-height:1.4;margin-top:.1rem;">
+                                                Adaptado a tu agenda de viaje
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div style="display:flex;align-items:flex-start;gap:.8rem;">
+                                        <div class="stat-icon lime"
+                                            style="width:38px;height:38px;font-size:.95rem;flex-shrink:0;">
+                                            <i class="bi bi-headset"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-size:.88rem;color:var(--dark);font-weight:700;">
+                                                Soporte 24/7
+                                            </div>
+                                            <div
+                                                style="font-size:.78rem;color:var(--gray);line-height:1.4;margin-top:.1rem;">
+                                                Asistencia antes y durante el vuelo
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AERONAVE -->
+                    <div class="card-fly mb-4 animate-fade-up delay-1">
+                        <div style="display:flex;align-items:center;gap:.6rem;
+                                padding:1.4rem 1.8rem 1rem;
+                                border-bottom:1px solid rgba(56,102,65,.07);">
+                            <i class="bi bi-tools" style="color:var(--lime);font-size:1.1rem;"></i>
+                            <h5 style="font-family:var(--font-display);color:var(--hunter);margin:0;font-size:1.05rem;">
+                                Aeronave asignada
+                            </h5>
+                        </div>
+                        <div style="padding:1.4rem 1.8rem;">
+                            <div style="display:flex;gap:1.4rem;align-items:flex-start;flex-wrap:wrap;">
+
+                                <!-- Foto -->
+                                <img th:if="${vuelo.aeronave.foto}" th:src="@{${vuelo.aeronave.foto}}" style="width:70%;max-height:70%;object-fit:cover;
+                                        border-radius:var(--radius);flex-shrink:0;" alt="Aeronave">
+                                <div th:unless="${vuelo.aeronave.foto}" class="stat-icon green"
+                                    style="width:90px;height:65px;font-size:1.8rem;border-radius:var(--radius);flex-shrink:0;">
                                     <i class="bi bi-tools"></i>
                                 </div>
-                                <div>
-                                    <div style="font-weight:700;
-                                            font-size:1.05rem;
-                                            color:var(--dark);" th:text="${vuelo.aeronave.modelo}">
+
+                                <!-- Info -->
+                                <div style="flex:1;min-width:160px;">
+                                    <div style="font-weight:700;font-size:1.05rem;color:var(--dark);margin-bottom:.5rem;"
+                                        th:text="${vuelo.aeronave.modelo}"></div>
+
+                                    <div style="display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem;">
+                                        <span style="background:rgba(56,102,65,.06);color:var(--gray);
+                                                 border:1px solid rgba(56,102,65,.12);
+                                                 padding:.18rem .6rem;border-radius:6px;
+                                                 font-size:.78rem;display:inline-flex;align-items:center;">
+                                            <i class="bi bi-card-text me-1" style="color:var(--lime);"></i>
+                                            Matrícula: <strong th:text="${vuelo.aeronave.matricula}"
+                                                class="ms-1"></strong>
+                                        </span>
+                                        <span style="background:rgba(56,102,65,.06);color:var(--gray);
+                                                 border:1px solid rgba(56,102,65,.12);
+                                                 padding:.18rem .6rem;border-radius:6px;
+                                                 font-size:.78rem;display:inline-flex;align-items:center;"
+                                            th:text="${vuelo.aeronave.tipo}">
+                                            <i class="bi bi-airplane me-1" style="color:var(--lime);"></i>
+                                        </span>
                                     </div>
-                                    <div style="color:var(--gray);
-                                            font-size:.85rem;" th:text="'Matrícula: '
-                                             + ${vuelo.aeronave.matricula}">
-                                    </div>
-                                    <div style="color:var(--gray);
-                                            font-size:.85rem;" th:text="${vuelo.aeronave.tipo}">
+
+                                    <!-- Specs -->
+                                    <div style="display:flex;flex-direction:column;gap:.35rem;">
+                                        <div style="display:flex;align-items:center;gap:.5rem;
+                                                font-size:.8rem;color:var(--gray);">
+                                            <i class="bi bi-thermometer-half" style="color:var(--lime);width:14px;"></i>
+                                            Cabina climatizada
+                                        </div>
+                                        <div style="display:flex;align-items:center;gap:.5rem;
+                                                font-size:.8rem;color:var(--gray);">
+                                            <i class="bi bi-wifi" style="color:var(--lime);width:14px;"></i>
+                                            Comunicaciones VHF/UHF
+                                        </div>
+                                        <div style="display:flex;align-items:center;gap:.5rem;
+                                                font-size:.8rem;color:var(--gray);">
+                                            <i class="bi bi-stars" style="color:var(--lime);width:14px;"></i>
+                                            Mantenimiento certificado
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Piloto -->
+                    <!-- PILOTO -->
                     <div class="card-fly animate-fade-up delay-2">
-                        <div style="padding:1.5rem;">
-                            <h5 style="font-family:var(--font-display);
-                                    color:var(--hunter);
-                                    margin-bottom:1.2rem;
-                                    display:flex;align-items:center;
-                                    gap:.5rem;">
-                                <i class="bi bi-person-badge" style="color:var(--lime);"></i>
-                                Piloto
+                        <div style="display:flex;align-items:center;gap:.6rem;
+                                padding:1.4rem 1.8rem 1rem;
+                                border-bottom:1px solid rgba(56,102,65,.07);">
+                            <i class="bi bi-person-badge" style="color:var(--lime);font-size:1.1rem;"></i>
+                            <h5 style="font-family:var(--font-display);color:var(--hunter);margin:0;font-size:1.05rem;">
+                                Tu piloto
                             </h5>
-                            <div style="display:flex;gap:1.2rem;
-                                    align-items:center;">
-                                <img th:if="${vuelo.piloto.fotoPerfil}" th:src="@{${vuelo.piloto.fotoPerfil}}" style="width:65px;height:65px;
-                                        object-fit:cover;
-                                        border-radius:50%;
-                                        border:3px solid var(--lime);" alt="Piloto">
-                                <div style="width:65px;height:65px;
-                                        background:linear-gradient(135deg,
-                                            var(--sage),var(--hunter));
-                                        border-radius:50%;
-                                        display:flex;align-items:center;
-                                        justify-content:center;
-                                        font-size:1.5rem;
-                                        color:var(--cream);" th:unless="${vuelo.piloto.fotoPerfil}">
+                        </div>
+                        <div style="padding:1.4rem 1.8rem;">
+                            <div style="display:flex;gap:1.4rem;align-items:flex-start;">
+
+                                <!-- Foto -->
+                                <img th:if="${vuelo.piloto.fotoPerfil}" th:src="@{${vuelo.piloto.fotoPerfil}}"
+                                    class="profile-avatar" style="width:72px;height:72px;flex-shrink:0;" alt="Piloto">
+                                <div th:unless="${vuelo.piloto.fotoPerfil}" class="profile-avatar-placeholder"
+                                    style="width:72px;height:72px;font-size:1.6rem;flex-shrink:0;margin:0;">
                                     <i class="bi bi-person-fill"></i>
                                 </div>
-                                <div>
-                                    <div style="font-weight:700;
-                                            font-size:1.05rem;
-                                            color:var(--dark);" th:text="${vuelo.piloto.nombre}
-                                             + ' '
-                                             + ${vuelo.piloto.apellidos}">
-                                    </div>
-                                    <div style="color:var(--gray);
-                                            font-size:.85rem;" th:text="'Licencia: '
-                                             + ${vuelo.piloto.licencia}">
-                                    </div>
-                                    <div style="color:var(--gray);
-                                            font-size:.85rem;" th:if="${vuelo.piloto.horasVuelo}" th:text="${vuelo.piloto.horasVuelo}
-                                             + ' horas de vuelo'">
+
+                                <!-- Info -->
+                                <div style="flex:1;">
+                                    <div style="font-weight:700;font-size:1.05rem;color:var(--dark);"
+                                        th:text="${vuelo.piloto.nombre + ' ' + vuelo.piloto.apellidos}"></div>
+                                    <div style="font-size:.82rem;color:var(--gray);margin:.2rem 0 .9rem;"
+                                        th:text="'Licencia #' + ${vuelo.piloto.licencia}"></div>
+
+                                    <!-- Stats del piloto -->
+                                    <div style="display:flex;gap:1.2rem;flex-wrap:wrap;">
+                                        <div th:if="${vuelo.piloto.horasVuelo}" style="text-align:center;">
+                                            <div style="font-family:var(--font-display);font-size:1.3rem;
+                                                    font-weight:900;color:var(--hunter);line-height:1;"
+                                                th:text="${vuelo.piloto.horasVuelo}"></div>
+                                            <div style="font-size:.67rem;color:var(--gray);text-transform:uppercase;
+                                                    letter-spacing:.04em;margin-top:.1rem;">Horas vuelo</div>
+                                        </div>
+                                        <div style="text-align:center;">
+                                            <div style="font-family:var(--font-display);font-size:1.3rem;
+                                                    font-weight:900;color:var(--hunter);line-height:1;">✓</div>
+                                            <div style="font-size:.67rem;color:var(--gray);text-transform:uppercase;
+                                                    letter-spacing:.04em;margin-top:.1rem;">Certificado</div>
+                                        </div>
+                                        <div style="text-align:center;">
+                                            <div style="font-family:var(--font-display);font-size:1.3rem;
+                                                    font-weight:900;color:var(--hunter);line-height:1;">CR</div>
+                                            <div style="font-size:.67rem;color:var(--gray);text-transform:uppercase;
+                                                    letter-spacing:.04em;margin-top:.1rem;">País</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <p th:if="${vuelo.piloto.biografia}" style="margin-top:1rem;color:var(--gray);
-                                  font-size:.88rem;font-style:italic;" th:text="${vuelo.piloto.biografia}">
-                            </p>
+
+                            <!-- Biografía -->
+                            <p th:if="${vuelo.piloto.biografia}" style="margin-top:1.2rem;padding:.8rem 1rem;
+                                  background:rgba(56,102,65,.04);border-radius:var(--radius);
+                                  color:var(--gray);font-size:.86rem;font-style:italic;
+                                  border-left:3px solid var(--sage);" th:text="${vuelo.piloto.biografia}"></p>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- Panel lateral: precio + acción -->
+                <!-- PANEL LATERAL -->
                 <div class="col-lg-4">
-                    <div class="card-fly" style="position:sticky;top:90px;">
-                        <div style="padding:2rem;text-align:center;">
+                    <div class="card-fly" style="position:sticky;top:90px;overflow:visible;">
 
-                            <div class="precio-label mb-1">
+                        <!-- Precio con header degradado -->
+                        <div style="background:linear-gradient(135deg,var(--hunter),var(--sage));
+                                padding:2rem 2rem 1.5rem;border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+                                text-align:center;">
+                            <div class="precio-label" style="color:rgba(242,232,207,.7);">
                                 Precio del trayecto charter
                             </div>
-                            <div style="font-family:var(--font-display);
-                                    font-size:3rem;font-weight:900;
-                                    color:var(--hunter);
-                                    line-height:1;margin-bottom:1.5rem;">
-                                $<span th:text="${#numbers.formatDecimal(
-                                vuelo.precioTrayecto, 1, 2)}">
-                                </span>
+                            <div style="font-family:var(--font-display);font-size:3.2rem;
+                                    font-weight:900;color:white;line-height:1;margin:.3rem 0 .9rem;">
+                                $<span th:text="${#numbers.formatDecimal(vuelo.precioTrayecto,1,2)}"></span>
                             </div>
-
-                            <div style="background:rgba(167,201,87,.08);
-                                    border:1px solid rgba(167,201,87,.2);
-                                    border-radius:var(--radius);
-                                    padding:.8rem;font-size:.82rem;
-                                    color:#5a7a20;margin-bottom:1.5rem;">
-                                <i class="bi bi-info-circle me-1"></i>
-                                Precio total del vuelo completo,
-                                no por pasajero.
+                            <div class="alert-fly-info" style="text-align:left;font-size:.78rem;
+                                                            background:rgba(167,201,87,.12);
+                                                            border-color:rgba(167,201,87,.22);
+                                                            color:#c4e05a;border-radius:10px;padding:.6rem .9rem;">
+                                <i class="bi bi-info-circle"></i>
+                                Precio total del vuelo completo, no por pasajero.
                             </div>
+                        </div>
 
-                            <!-- Sin login -->
+                        <div style="padding:1.5rem 1.6rem;">
+
+                            <!-- CTA -->
                             <div sec:authorize="isAnonymous()">
-                                <a th:href="@{/auth/login}" class="btn-primary-fly w-100
-                                      justify-content-center mb-3" style="padding:.85rem;">
+                                <a th:href="@{/auth/login}" class="btn-primary-fly w-100 justify-content-center mb-3"
+                                    style="padding:.9rem;">
                                     <i class="bi bi-box-arrow-in-right"></i>
                                     Inicia sesión para reservar
                                 </a>
-                                <div style="font-size:.82rem;
-                                        color:var(--gray);">
+                                <div style="text-align:center;font-size:.82rem;color:var(--gray);">
                                     ¿No tienes cuenta?
-                                    <a th:href="@{/auth/registro}" style="color:var(--sage);
-                                          font-weight:600;">
+                                    <a th:href="@{/auth/registro}"
+                                        style="color:var(--sage);font-weight:700;text-decoration:none;">
                                         Regístrate gratis
                                     </a>
                                 </div>
                             </div>
 
-                            <!-- Con login -->
                             <div sec:authorize="isAuthenticated()">
-                                <a th:href="@{/reservas/nueva/{id}
-                                        (id=${vuelo.id})}" class="btn-primary-fly w-100
-                                      justify-content-center" style="padding:.85rem;">
+                                <a th:href="@{/reservas/nueva/{id}(id=${vuelo.id})}"
+                                    class="btn-primary-fly w-100 justify-content-center" style="padding:.9rem;">
                                     <i class="bi bi-calendar-check"></i>
                                     Reservar este vuelo
                                 </a>
                             </div>
 
-                            <hr style="border-color:rgba(56,102,65,.1);
-                                   margin:1.5rem 0;">
+                            <!-- Garantías -->
+                            <hr style="border-color:rgba(56,102,65,.1);margin:1.4rem 0;">
 
-                            <!-- Aeropuertos miniatura -->
-                            <div style="text-align:left;">
-                                <div style="font-size:.8rem;color:var(--gray);
-                                        margin-bottom:.4rem;font-weight:600;">
-                                    <i class="bi bi-geo-alt me-1" style="color:var(--lime);"></i>
-                                    Aeropuerto origen
+                            <div style="display:flex;flex-direction:column;gap:.7rem;">
+                                <div style="display:flex;align-items:center;gap:.65rem;
+                                        font-size:.83rem;color:var(--gray);">
+                                    <i class="bi bi-shield-fill-check"
+                                        style="color:var(--lime);font-size:1rem;width:18px;"></i>
+                                    Pago 100% seguro
                                 </div>
-                                <div style="font-weight:600;font-size:.9rem;
-                                        color:var(--dark);margin-bottom:.8rem;" th:text="${vuelo.origen.nombre}">
+                                <div style="display:flex;align-items:center;gap:.65rem;
+                                        font-size:.83rem;color:var(--gray);">
+                                    <i class="bi bi-award-fill"
+                                        style="color:var(--lime);font-size:1rem;width:18px;"></i>
+                                    Piloto certificado DGAC
                                 </div>
-                                <img th:if="${vuelo.origen.foto}" th:src="@{${vuelo.origen.foto}}" style="width:100%;height:70px;
-                                        object-fit:cover;
-                                        border-radius:var(--radius);
-                                        margin-bottom:1rem;">
-
-                                <div style="font-size:.8rem;color:var(--gray);
-                                        margin-bottom:.4rem;font-weight:600;">
-                                    <i class="bi bi-geo-alt-fill me-1" style="color:var(--lime);"></i>
-                                    Aeropuerto destino
+                                <div style="display:flex;align-items:center;gap:.65rem;
+                                        font-size:.83rem;color:var(--gray);">
+                                    <i class="bi bi-headset" style="color:var(--lime);font-size:1rem;width:18px;"></i>
+                                    Soporte antes y durante el vuelo
                                 </div>
-                                <div style="font-weight:600;font-size:.9rem;
-                                        color:var(--dark);margin-bottom:.8rem;" th:text="${vuelo.destino.nombre}">
-                                </div>
-                                <img th:if="${vuelo.destino.foto}" th:src="@{${vuelo.destino.foto}}" style="width:100%;height:70px;
-                                        object-fit:cover;
-                                        border-radius:var(--radius);">
                             </div>
 
-                            <a th:href="@{/cotizacion}" style="display:block;margin-top:1.5rem;
-                                  text-align:center;color:var(--sage);
-                                  font-size:.88rem;font-weight:600;
-                                  text-decoration:none;">
-                                <i class="bi bi-envelope me-1"></i>
-                                ¿Prefieres cotizar?
+                            <!-- Aeropuertos -->
+                            <hr style="border-color:rgba(56,102,65,.1);margin:1.4rem 0;">
+
+                            <div>
+                                <div style="font-size:.78rem;color:var(--gray);font-weight:600;margin-bottom:.3rem;">
+                                    <i class="bi bi-geo-alt me-1" style="color:var(--lime);"></i>
+                                    Aeropuerto de origen
+                                </div>
+                                <div style="font-weight:700;font-size:.9rem;color:var(--dark);margin-bottom:.5rem;"
+                                    th:text="${vuelo.origen.nombre}"></div>
+                                <img th:if="${vuelo.origen.foto}" th:src="@{${vuelo.origen.foto}}" style="width:100%;height:65px;object-fit:cover;
+                                        border-radius:var(--radius);margin-bottom:1rem;">
+
+                                <div style="font-size:.78rem;color:var(--gray);font-weight:600;margin-bottom:.3rem;">
+                                    <i class="bi bi-geo-alt-fill me-1" style="color:var(--lime);"></i>
+                                    Aeropuerto de destino
+                                </div>
+                                <div style="font-weight:700;font-size:.9rem;color:var(--dark);margin-bottom:.5rem;"
+                                    th:text="${vuelo.destino.nombre}"></div>
+                                <img th:if="${vuelo.destino.foto}" th:src="@{${vuelo.destino.foto}}"
+                                    style="width:100%;height:65px;object-fit:cover;border-radius:var(--radius);">
+                            </div>
+
+                            <!-- Cotizar link -->
+                            <a th:href="@{/cotizacion}" style="display:block;margin-top:1.4rem;text-align:center;
+                                  color:var(--sage);font-size:.88rem;font-weight:600;
+                                  text-decoration:none;padding:.8rem;
+                                  border-top:1px solid rgba(56,102,65,.09);">
+                                <i class="bi bi-envelope me-1"></i>¿Prefieres cotizar primero?
                             </a>
                         </div>
                     </div>
@@ -360,10 +546,10 @@
 
             </div>
         </section>
+
     </main>
 
     <div th:replace="~{fragments/footer :: footer}"></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

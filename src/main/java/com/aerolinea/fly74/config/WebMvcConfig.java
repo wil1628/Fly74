@@ -8,6 +8,7 @@ import org.springframework.web.servlet.config.annotation.*;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+// Configuración de Spring MVC para manejar recursos estáticos y agregar interceptores
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
 

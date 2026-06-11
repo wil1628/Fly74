@@ -2,6 +2,7 @@ package com.aerolinea.fly74.controller;
 
 import com.aerolinea.fly74.model.TokenRestablecerContrasena;
 import com.aerolinea.fly74.service.TokenRestablecerContrasenaService;
+import com.aerolinea.fly74.util.PasswordStrengthUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,7 +16,7 @@ public class TokenRestablecerContrasenaController {
 
     private final TokenRestablecerContrasenaService tokenRestablecerContrasenaService;
 
-    // ── Paso 1: formulario para ingresar el email ──────────
+    // Paso 1: formulario para ingresar el email 
     @GetMapping("/forgot-password")
     public String mostrarFormularioSolicitud() {
         return "auth/olvido-contrasena";
@@ -26,11 +27,8 @@ public class TokenRestablecerContrasenaController {
             @RequestParam String email,
             RedirectAttributes flash) {
         try {
-            // Siempre mostramos éxito por seguridad
-            // (no revelar si el email existe o no)
             tokenRestablecerContrasenaService.solicitarRecuperacion(email);
         } catch (Exception e) {
-            // Silenciamos el error intencionalmente
             System.err.println("Error en recuperación: " + e.getMessage());
         }
 
@@ -40,7 +38,7 @@ public class TokenRestablecerContrasenaController {
         return "redirect:/auth/forgot-password";
     }
 
-    // ── Paso 2: formulario para ingresar la nueva contraseña ──
+    // Paso 2: formulario para ingresar la nueva contraseña
     @GetMapping("/reset-password")
     public String mostrarFormularioReset(
             @RequestParam String token,
@@ -72,10 +70,10 @@ public class TokenRestablecerContrasenaController {
             return "auth/resetear-contrasena";
         }
 
-        if (password.length() < 8) {
+        if (!PasswordStrengthUtil.isStrong(password)) {
             model.addAttribute("token", token);
             model.addAttribute("error",
-                    "La contraseña debe tener al menos 8 caracteres.");
+                    "La contraseña debe tener al menos 8 caracteres e incluir mayúsculas, minúsculas, números y símbolos.");
             return "auth/resetear-contrasena";
         }
 

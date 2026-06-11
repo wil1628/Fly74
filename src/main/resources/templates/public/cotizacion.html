@@ -117,12 +117,32 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label-fly">
-                                        Fecha deseada
+                                        Fecha de ida
                                     </label>
-                                    <input type="date" th:field="*{fechaDeseada}" class="form-control-fly"
-                                        th:classappend="${#fields.hasErrors(
+                                    <input type="date" th:field="*{fechaDeseada}" id="fechaIdaInput"
+                                        th:min="${fechaMinima}" class="form-control-fly" th:classappend="${#fields.hasErrors(
                                            'fechaDeseada')}
                                            ? 'border-danger'">
+                                    <div style="color:var(--brick);
+                                            font-size:.8rem;margin-top:.3rem;" th:if="${#fields.hasErrors(
+                                         'fechaDeseada')}" th:errors="*{fechaDeseada}">
+                                    </div>
+                                </div>
+                                <div class="col-md-6" id="fechaRegresoGroup" th:style="${cotizacion.tipoVuelo != null
+                                        and cotizacion.tipoVuelo.name() == 'IDA_Y_REGRESO'} ? '' : 'display:none;'">
+                                    <label class="form-label-fly">
+                                        Fecha de regreso
+                                    </label>
+                                    <input type="date" th:field="*{fechaRegreso}" id="fechaRegresoInput"
+                                        th:min="${cotizacion.fechaDeseada != null ? cotizacion.fechaDeseada : fechaMinima}"
+                                        class="form-control-fly" th:disabled="${cotizacion.tipoVuelo == null
+                                        or cotizacion.tipoVuelo.name() != 'IDA_Y_REGRESO'}" th:classappend="${#fields.hasErrors(
+                                           'fechaRegreso')}
+                                           ? 'border-danger'">
+                                    <div style="color:var(--brick);
+                                            font-size:.8rem;margin-top:.3rem;" th:if="${#fields.hasErrors(
+                                         'fechaRegreso')}" th:errors="*{fechaRegreso}">
+                                    </div>
                                 </div>
                             </div>
 
@@ -181,7 +201,7 @@
                                     <input type="number" th:field="*{cantidadAdultos}" class="form-control-fly"
                                         th:classappend="${#fields.hasErrors(
                                            'cantidadAdultos')}
-                                           ? 'border-danger'" min="1">
+                                           ? 'border-danger'" min="1" placeholder="+18 años">
                                 </div>
                                 <div class="col-6 col-md-3">
                                     <label class="form-label-fly">
@@ -189,21 +209,23 @@
                                               font-size:.85rem;"></i>
                                         Niños
                                     </label>
-                                    <input type="number" th:field="*{cantidadNinos}" class="form-control-fly" min="0">
+                                    <input type="number" th:field="*{cantidadNinos}" class="form-control-fly" min="0"
+                                        placeholder="2 a 11 años">
                                 </div>
                                 <div class="col-6 col-md-3">
                                     <label class="form-label-fly">
                                         Bebés
                                     </label>
-                                    <input type="number" th:field="*{cantidadBebes}" class="form-control-fly" min="0">
+                                    <input type="number" th:field="*{cantidadBebes}" class="form-control-fly" min="0"
+                                        placeholder="menor a 2 años">
                                 </div>
                                 <div class="col-6 col-md-3">
                                     <label class="form-label-fly">
                                         <i class="bi bi-heart me-1" style="color:var(--sage);"></i>
                                         Mascotas
                                     </label>
-                                    <input type="number" th:field="*{cantidadMascotas}" class="form-control-fly"
-                                        min="0">
+                                    <input type="number" th:field="*{cantidadMascotas}" class="form-control-fly" min="0"
+                                        placeholder="Domesticas">
                                 </div>
                             </div>
 
@@ -216,8 +238,8 @@
                                         (opcional)
                                     </span>
                                 </label>
-                                <textarea th:field="*{mensaje}" class="form-control-fly" rows="3" placeholder="Equipaje especial,
-                                      requerimientos del vuelo...">
+                                <textarea th:field="*{mensaje}" class="form-control-fly" rows="3"
+                                    placeholder="Equipaje especial, requerimientos del vuelo...">
                             </textarea>
                             </div>
 
@@ -241,7 +263,40 @@
     </main>
 
     <div th:replace="~{fragments/footer :: footer}"></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const regresoGroup = document.getElementById('fechaRegresoGroup');
+            const idaInput = document.getElementById('fechaIdaInput');
+            const regresoInput = document.getElementById('fechaRegresoInput');
+            const tipoRadios = document.querySelectorAll('input[name="tipoVuelo"]');
+            const ahora = new Date();
+            const hoy = [
+                ahora.getFullYear(),
+                String(ahora.getMonth() + 1).padStart(2, '0'),
+                String(ahora.getDate()).padStart(2, '0')
+            ].join('-');
+
+            idaInput.min = hoy;
+            regresoInput.min = idaInput.value || hoy;
+
+            function actualizarFechaRegreso() {
+                const idaYRegreso = document.querySelector('input[name="tipoVuelo"]:checked')?.value === 'IDA_Y_REGRESO';
+                regresoGroup.style.display = idaYRegreso ? '' : 'none';
+                regresoInput.disabled = !idaYRegreso;
+                regresoInput.min = idaInput.value || hoy;
+
+                if (!idaYRegreso) {
+                    regresoInput.value = '';
+                } else if (regresoInput.value && regresoInput.value < regresoInput.min) {
+                    regresoInput.value = '';
+                }
+            }
+
+            idaInput.addEventListener('change', actualizarFechaRegreso);
+            tipoRadios.forEach(radio => radio.addEventListener('change', actualizarFechaRegreso));
+            actualizarFechaRegreso();
+        });
+    </script>
 </body>
 
 </html>

@@ -13,6 +13,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDate;
+
 @Controller
 @RequestMapping("/cotizacion")
 @RequiredArgsConstructor
@@ -27,7 +29,7 @@ public class CotizacionController {
 
         Cotizacion cotizacion = new Cotizacion();
 
-        // Si hay sesión activa, pre-llenamos los datos del cliente
+        // Si hay sesión activa, se rellenan los datos del usuario
         if (auth != null && auth.isAuthenticated()) {
             Usuario usuario = usuarioService.buscarPorEmail(auth.getName());
             cotizacion.setNombreSolicitante(usuario.getNombre());
@@ -37,6 +39,7 @@ public class CotizacionController {
         }
 
         model.addAttribute("cotizacion", cotizacion);
+        model.addAttribute("fechaMinima", LocalDate.now());
         return "public/cotizacion";
     }
 
@@ -45,10 +48,35 @@ public class CotizacionController {
     public String enviarCotizacion(
             @Valid @ModelAttribute("cotizacion") Cotizacion cotizacion,
             BindingResult resultado,
+            Model model,
             Authentication auth,
             RedirectAttributes flash) {
 
+        LocalDate hoy = LocalDate.now();
+
+        if (cotizacion.getFechaDeseada() != null && cotizacion.getFechaDeseada().isBefore(hoy)) {
+            resultado.rejectValue("fechaDeseada", "fechaDeseada.past",
+                    "La fecha de ida no puede ser anterior a hoy");
+        }
+
+        if (cotizacion.getTipoVuelo() == Cotizacion.TipoVueloCot.IDA_Y_REGRESO) {
+            if (cotizacion.getFechaRegreso() == null) {
+                resultado.rejectValue("fechaRegreso", "fechaRegreso.required",
+                        "La fecha de regreso es obligatoria");
+            } else if (cotizacion.getFechaRegreso().isBefore(hoy)) {
+                resultado.rejectValue("fechaRegreso", "fechaRegreso.past",
+                        "La fecha de regreso no puede ser anterior a hoy");
+            } else if (cotizacion.getFechaDeseada() != null
+                    && cotizacion.getFechaRegreso().isBefore(cotizacion.getFechaDeseada())) {
+                resultado.rejectValue("fechaRegreso", "fechaRegreso.invalid",
+                        "La fecha de regreso no puede ser anterior a la fecha de ida");
+            }
+        } else {
+            cotizacion.setFechaRegreso(null);
+        }
+
         if (resultado.hasErrors()) {
+            model.addAttribute("fechaMinima", hoy);
             return "public/cotizacion";
         }
 

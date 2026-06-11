@@ -29,12 +29,23 @@ public interface VueloRepository extends JpaRepository<Vuelo, Long> {
                 LEFT JOIN FETCH v.aeronave
                 LEFT JOIN FETCH v.piloto
                 WHERE v.estado = :estado
+                AND v.fechaSalida >= :ahora
                 AND (:origenId IS NULL OR v.origen.id = :origenId)
                 AND (:destinoId IS NULL OR v.destino.id = :destinoId)
                 ORDER BY v.fechaSalida ASC
             """)
     List<Vuelo> buscarDisponibles(
             @Param("estado") Vuelo.EstadoVuelo estado,
+            @Param("ahora") java.time.LocalDateTime ahora,
             @Param("origenId") Long origenId,
             @Param("destinoId") Long destinoId);
+
+    @Query("""
+                SELECT v FROM Vuelo v
+                WHERE v.fechaSalida < :ahora
+                AND v.estado IN :estados
+            """)
+    List<Vuelo> findVuelosPasadosConEstados(
+            @Param("ahora") java.time.LocalDateTime ahora,
+            @Param("estados") java.util.List<Vuelo.EstadoVuelo> estados);
 }
