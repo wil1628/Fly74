@@ -263,40 +263,6 @@
     </main>
 
     <div th:replace="~{fragments/footer :: footer}"></div>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const regresoGroup = document.getElementById('fechaRegresoGroup');
-            const idaInput = document.getElementById('fechaIdaInput');
-            const regresoInput = document.getElementById('fechaRegresoInput');
-            const tipoRadios = document.querySelectorAll('input[name="tipoVuelo"]');
-            const ahora = new Date();
-            const hoy = [
-                ahora.getFullYear(),
-                String(ahora.getMonth() + 1).padStart(2, '0'),
-                String(ahora.getDate()).padStart(2, '0')
-            ].join('-');
-
-            idaInput.min = hoy;
-            regresoInput.min = idaInput.value || hoy;
-
-            function actualizarFechaRegreso() {
-                const idaYRegreso = document.querySelector('input[name="tipoVuelo"]:checked')?.value === 'IDA_Y_REGRESO';
-                regresoGroup.style.display = idaYRegreso ? '' : 'none';
-                regresoInput.disabled = !idaYRegreso;
-                regresoInput.min = idaInput.value || hoy;
-
-                if (!idaYRegreso) {
-                    regresoInput.value = '';
-                } else if (regresoInput.value && regresoInput.value < regresoInput.min) {
-                    regresoInput.value = '';
-                }
-            }
-
-            idaInput.addEventListener('change', actualizarFechaRegreso);
-            tipoRadios.forEach(radio => radio.addEventListener('change', actualizarFechaRegreso));
-            actualizarFechaRegreso();
-        });
-    </script>
 </body>
 
 </html>

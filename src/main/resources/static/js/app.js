@@ -1,5 +1,7 @@
 // JavaScript centralizado para Fly74
 
+// Alterna la visibilidad de la contraseña en los formularios de autenticación.
+// Plantillas: templates/auth/login.html, templates/auth/registro.html y templates/auth/resetear-contrasena.html.
 function togglePass(inputId = 'passInput', iconId = 'passEye') {
     const inp = document.getElementById(inputId);
     const ico = document.getElementById(iconId);
@@ -14,6 +16,8 @@ function togglePass(inputId = 'passInput', iconId = 'passEye') {
     }
 }
 
+// Calcula el nivel de seguridad de una contraseña.
+// Plantilla: templates/auth/registro.html.
 function getPasswordStrength(value) {
     let score = 0;
 
@@ -35,6 +39,8 @@ function getPasswordStrength(value) {
     return { width: '100%', color: '#386641', label: 'Muy fuerte ✓' };
 }
 
+// Actualiza la barra visual de seguridad de la contraseña.
+// Plantillas: templates/auth/registro.html y templates/auth/resetear-contrasena.html.
 function updatePasswordStrength(inputId = 'passInput', fillId = 'strengthFill', textId = 'strengthText') {
     const input = document.getElementById(inputId);
     const fill = document.getElementById(fillId);
@@ -60,6 +66,8 @@ function updatePasswordStrength(inputId = 'passInput', fillId = 'strengthFill', 
     text.style.color = strength.color;
 }
 
+// Inicializa la comprobación de seguridad de contraseña al escribir.
+// Plantillas: templates/auth/registro.html y templates/auth/resetear-contrasena.html.
 function setupPasswordStrength(inputId, fillId, textId) {
     const input = document.getElementById(inputId);
     if (!input) return;
@@ -71,6 +79,8 @@ function setupPasswordStrength(inputId, fillId, textId) {
     updatePasswordStrength(inputId, fillId, textId);
 }
 
+// Muestra una vista previa de una imagen al cargar un archivo.
+// Plantillas: templates/perfil/admin.html, templates/perfil/piloto.html, templates/admin/pilotos/formulario.html y templates/admin/aeropuertos/formulario.html.
 function attachImagePreview(inputId, previewId, previewContainerId) {
     const input = document.getElementById(inputId);
     const preview = document.getElementById(previewId);
@@ -92,6 +102,8 @@ function attachImagePreview(inputId, previewId, previewContainerId) {
     });
 }
 
+// Activa todas las vistas previas de imagen disponibles en la aplicación.
+// Plantillas: templates/perfil/admin.html, templates/perfil/piloto.html, templates/admin/pilotos/formulario.html y templates/admin/aeropuertos/formulario.html.
 function setupImagePreviews() {
     attachImagePreview('adminFotoInput', 'adminPreviewImg', 'adminPreview');
     attachImagePreview('fotoInput', 'previewImg', 'preview');
@@ -99,6 +111,8 @@ function setupImagePreviews() {
     attachImagePreview('previewInput', 'previewImg', 'preview');
 }
 
+// Simula la apariencia visual de una tarjeta al completar los campos de pago.
+// Plantilla: templates/reservas/pago.html.
 function setupCardPaymentPreview() {
     const cardNumber = document.getElementById('cardNumber');
     const cardDisplay = document.getElementById('cardDisplay');
@@ -135,6 +149,8 @@ function setupCardPaymentPreview() {
     }
 }
 
+// Completa automáticamente los datos del usuario al seleccionar un piloto.
+// Plantilla: templates/admin/pilotos/formulario.html.
 function setupPilotUserFields() {
     const select = document.getElementById('usuarioSelect');
     if (!select) return;
@@ -153,6 +169,8 @@ function setupPilotUserFields() {
     }
 }
 
+// Convierte automáticamente la matrícula a mayúsculas al escribir.
+// Plantilla: templates/admin/aeronaves/formulario.html.
 function setupAeronaveInput() {
     const matricula = document.getElementById('matricula');
     if (!matricula) return;
@@ -161,6 +179,8 @@ function setupAeronaveInput() {
     });
 }
 
+// Agrega efectos visuales al pasar el cursor sobre las tarjetas de vuelos.
+// Plantilla: templates/public/vuelos.html.
 function setupCardHoverEffects() {
     document.querySelectorAll('.card-vuelo').forEach(card => {
         card.addEventListener('mouseenter', function () {
@@ -174,6 +194,8 @@ function setupCardHoverEffects() {
     });
 }
 
+// Activa la animación de aparición al hacer scroll en elementos con clase reveal.
+// Plantillas: templates/public/home.html, templates/public/destinos.html y templates/public/destino-detalle.html.
 function setupRevealObserver() {
     const revealElements = document.querySelectorAll('.reveal');
     if (!revealElements.length) return;
@@ -190,6 +212,46 @@ function setupRevealObserver() {
     revealElements.forEach(el => observer.observe(el));
 }
 
+// Controla la visibilidad y validación de la fecha de regreso en la cotización.
+// Plantilla: templates/public/cotizacion.html.
+function setupCotizacionForm() {
+    const regresoGroup = document.getElementById('fechaRegresoGroup');
+    const idaInput = document.getElementById('fechaIdaInput');
+    const regresoInput = document.getElementById('fechaRegresoInput');
+    const tipoRadios = document.querySelectorAll('input[name="tipoVuelo"]');
+
+    if (!regresoGroup || !idaInput || !regresoInput || !tipoRadios.length) return;
+
+    const ahora = new Date();
+    const hoy = [
+        ahora.getFullYear(),
+        String(ahora.getMonth() + 1).padStart(2, '0'),
+        String(ahora.getDate()).padStart(2, '0')
+    ].join('-');
+
+    idaInput.min = hoy;
+    regresoInput.min = idaInput.value || hoy;
+
+    function actualizarFechaRegreso() {
+        const idaYRegreso = document.querySelector('input[name="tipoVuelo"]:checked')?.value === 'IDA_Y_REGRESO';
+        regresoGroup.style.display = idaYRegreso ? '' : 'none';
+        regresoInput.disabled = !idaYRegreso;
+        regresoInput.min = idaInput.value || hoy;
+
+        if (!idaYRegreso) {
+            regresoInput.value = '';
+        } else if (regresoInput.value && regresoInput.value < regresoInput.min) {
+            regresoInput.value = '';
+        }
+    }
+
+    idaInput.addEventListener('change', actualizarFechaRegreso);
+    tipoRadios.forEach(radio => radio.addEventListener('change', actualizarFechaRegreso));
+    actualizarFechaRegreso();
+}
+
+// Inicializa todas las funciones de interacción al cargar el DOM.
+// Se ejecuta en todas las plantillas que usan estos componentes.
 document.addEventListener('DOMContentLoaded', function () {
     setupPasswordStrength('passInput', 'strengthFill', 'strengthText');
     setupPasswordStrength('regPass', 'regStrengthFill', 'regStrengthText');
@@ -199,4 +261,5 @@ document.addEventListener('DOMContentLoaded', function () {
     setupAeronaveInput();
     setupCardHoverEffects();
     setupRevealObserver();
+    setupCotizacionForm();
 });

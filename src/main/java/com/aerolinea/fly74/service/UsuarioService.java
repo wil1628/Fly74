@@ -32,16 +32,21 @@ public class UsuarioService {
             throw new IllegalArgumentException("El correo ya está registrado.");
         }
 
-        // Encriptamos la contraseña antes de persistir
-        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
+        // Construimos una entidad nueva copiando solo los campos del formulario público.
+        // Nunca reutilizamos el objeto "usuario" bindeado directamente: como viene de un
+        // @ModelAttribute, podría traer un "id" (u otros campos) forjado por el cliente que,
+        // al guardarse, haría que JPA sobrescriba (merge) una fila existente en vez de crear una nueva.
+        Usuario nuevoUsuario = Usuario.builder()
+                .nombre(usuario.getNombre())
+                .apellidos(usuario.getApellidos())
+                .email(usuario.getEmail())
+                .telefono(usuario.getTelefono())
+                .password(passwordEncoder.encode(usuario.getPassword()))
+                .rol(Usuario.Rol.CLIENTE)
+                .estado(Usuario.EstadoCuenta.ACTIVA)
+                .build();
 
-        // Asignamos rol CLIENTE por defecto a los nuevos usuarios registrados
-        usuario.setRol(Usuario.Rol.CLIENTE);
-
-        // El estado se asigna en @PrePersist, pero lo dejamos explícito
-        usuario.setEstado(Usuario.EstadoCuenta.ACTIVA);
-
-        usuarioRepository.save(usuario);
+        usuarioRepository.save(nuevoUsuario);
     }
 
     // Busca un usuario por email

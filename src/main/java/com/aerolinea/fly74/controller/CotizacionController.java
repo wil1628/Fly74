@@ -52,6 +52,16 @@ public class CotizacionController {
             Authentication auth,
             RedirectAttributes flash) {
 
+        // El formulario es público (sin login) y bindea la entidad completa: forzamos a null
+        // los campos de gestión interna para que no puedan ser forjados vía parámetros extra
+        // en la petición (ej. "id" de otra cotización, "estado", "respuestaAdmin", etc.).
+        cotizacion.setId(null);
+        cotizacion.setEstado(null);
+        cotizacion.setUsuario(null);
+        cotizacion.setRespuestaAdmin(null);
+        cotizacion.setPrecioOfertado(null);
+        cotizacion.setFechaRespuesta(null);
+
         LocalDate hoy = LocalDate.now();
 
         if (cotizacion.getFechaDeseada() != null && cotizacion.getFechaDeseada().isBefore(hoy)) {
